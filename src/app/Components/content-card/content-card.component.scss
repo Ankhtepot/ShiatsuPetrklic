@@ -1,18 +1,20 @@
 @use '../../../styles/index' as styles;
 
 .content {
-  @include styles.frosted-glass(); // shared visual style
-  background-color: rgba(255,255,255, var(--opacity));
+  @include styles.frosted-glass(20px); // shared visual style
+  // --opacity: 0–1 per page; kept slightly lighter so the blurred photo shows through
+  background-color: rgba(255, 252, 248, calc(var(--opacity) - 0.12));
   position: relative;
   width: 100%;
   max-width: 100%;
-  padding: 20px;
-  margin: 150px auto 50px auto;
+  padding: 2.75rem 3rem;
+  margin: calc(#{styles.$header-offset} + #{styles.$header-height} + 2.5rem) auto 3rem auto;
   z-index: 20;
-  color: styles.$text-on-orange;
+  color: styles.$ink;
 
   &.content--passthrough {
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -21,11 +23,18 @@
   }
 
   @media (max-width: 1200px) {
-    width: auto;
+    // !important: the prerendered HTML carries the desktop inline width, and hydration doesn't remove it
+    width: auto !important;
+    margin-inline: 1rem;
+  }
+
+  @media (max-width: 991px) {
+    margin-top: calc(#{styles.$header-offset-mobile} + #{styles.$header-height-mobile} + 1.5rem);
   }
 
   @media (max-width: 768px) {
-    margin-top: 120px; // Smaller shift on mobile
-    width: auto;
+    margin-inline: 0.6rem;
+    padding: 1.75rem 1.15rem;
+    border-radius: 24px;
   }
 }

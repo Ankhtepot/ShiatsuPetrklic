@@ -8,13 +8,14 @@ import {randomizeArray} from '../../shared/utilities/randomize';
 import {getTestimonials} from '../../shared/data/testimonials';
 import {SeoService} from '../../services/seo.service';
 import {EPages} from '../../services/navigation-link.service';
+import {PopInDirective} from '../../shared/directives/pop-in.directive';
 
 @Component({
   selector: 'app-about-me',
   templateUrl: './about-me.component.html',
   styleUrls: ['./about-me.component.scss'],
   standalone: true,
-    imports: [TextPipe, ContentCardComponent, QuoteStripComponent]
+    imports: [TextPipe, ContentCardComponent, QuoteStripComponent, PopInDirective]
 })
 export class AboutMeComponent implements OnInit {
   profileImagePath: string = '';

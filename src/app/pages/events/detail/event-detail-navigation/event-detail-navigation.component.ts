@@ -2,7 +2,6 @@ import {Component, computed, input, output} from '@angular/core';
 import {T} from '../../../../shared/constants/text.tokens';
 import {TextPipe} from '../../../../pipes/text.pipe';
 import {GenericButtonComponent} from '../../../../Components/button-general/button-generic.component';
-import {AppColors} from '../../../../../styles/colors.gen';
 
 export interface ItemsData {
   currentIndex: number;
@@ -38,5 +37,4 @@ export class EventDetailNavigationComponent {
   });
 
   protected readonly T = T;
-  protected readonly AppColors = AppColors;
 }

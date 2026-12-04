@@ -1,34 +1,32 @@
 <app-content-card [backgroundOpacity]="0.9">
   <h1 class="visually-hidden">{{ T.about_me_page_heading | text }}</h1>
   <div class="profile-section">
-    <div class="profile-text">
+    <div class="profile-intro">
       <img
         [src]="profileImagePath"
         [alt]="T.about_me_photo_alt | text"
-        class="img-fluid mb-3"
-        style="max-width: 200px;"
+        class="profile-photo"
       />
+      <div class="profile-intro__text">
+        <h2 class="text-header" [innerHTML]="T.about_me_title1 | text"></h2>
+        <p [innerHTML]="T.about_me_part1_1 | text"></p>
+        <p [innerHTML]="T.about_me_part1_2 | text"></p>
+      </div>
+    </div>
 
-      <span [innerHTML]="T.about_me_title1 | text" class="fw-bold fs-3 d-block text-header"></span>
-      <span [innerHTML]="T.about_me_part1_1 | text" class="d-block"></span>
-      <br>
-      <span [innerHTML]="T.about_me_part1_2 | text" class="d-block"></span>
-      <br>
-      <app-quote-strip [quotes]="randomizedTestimonials" />
-      <br>
-      <span [innerHTML]="T.about_me_part1_4 | text" class="d-block"></span>
-      <br>
-      <span [innerHTML]="T.about_me_part1_5 | text" class="d-block"></span>
-      <br>
+    <app-quote-strip popIn [quotes]="randomizedTestimonials" />
 
-      <br>
-      <app-quote-strip [quotes]="randomizedTestimonials" />
-      <br>
+    <div class="profile-text" popIn>
+      <p [innerHTML]="T.about_me_part1_4 | text"></p>
+      <p [innerHTML]="T.about_me_part1_5 | text"></p>
+    </div>
 
-      <span [innerHTML]="T.about_me_title4 | text" class="fw-bold fs-3 d-block text-header"></span>
-      <span [innerHTML]="T.about_me_part4_1 | text" class="d-block"></span>
-      <br>
-      <span [innerHTML]="T.about_me_part4_2 | text" class="d-block"></span>
+    <app-quote-strip popIn [quotes]="randomizedTestimonials" />
+
+    <div class="profile-text" popIn>
+      <h2 class="text-header" [innerHTML]="T.about_me_title4 | text"></h2>
+      <p [innerHTML]="T.about_me_part4_1 | text"></p>
+      <p [innerHTML]="T.about_me_part4_2 | text"></p>
     </div>
   </div>
 </app-content-card>

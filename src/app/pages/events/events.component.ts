@@ -7,10 +7,11 @@ import {EventData} from '../../shared/models/event-data';
 import {getEvents, getUpcomingEvents} from '../../shared/data/events';
 import {EventCardComponent} from '../../Components/event-card/event-card.component';
 import {TextPipe} from '../../pipes/text.pipe';
+import {PopInDirective} from '../../shared/directives/pop-in.directive';
 
 @Component({
   selector: 'app-services',
-  imports: [ContentCardComponent, EventCardComponent, TextPipe],
+  imports: [ContentCardComponent, EventCardComponent, TextPipe, PopInDirective],
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.scss'],
   standalone: true,

@@ -1,21 +1,71 @@
+@use "../styles/index" as styles;
+
 .app-background {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: -2;
+  filter: saturate(0.88);
 }
 
+// Warm, calm veil over the photo, with two softly drifting glows
 .app-background_overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient( rgba(white, 0.8) 10%, rgba(white, 0.8%) 20%, rgba(white, 0.2) 100%);
+  inset: 0;
   z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(
+      180deg,
+      rgba(styles.$sand, 0.82) 0%,
+      rgba(styles.$sand, 0.45) 28%,
+      rgba(styles.$sand, 0.3) 60%,
+      rgba(styles.$sand, 0.55) 100%
+  );
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    will-change: transform;
+  }
+
+  &::before {
+    top: -20vmax;
+    left: -15vmax;
+    background: radial-gradient(circle, rgba(styles.$accent-light, 0.55), transparent 65%);
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    right: -20vmax;
+    bottom: -25vmax;
+    background: radial-gradient(circle, rgba(styles.$light-purple, 0.7), transparent 65%);
+    animation: drift-b 46s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vw, 22vh) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-16vw, -18vh) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-background_overlay::before,
+  .app-background_overlay::after {
+    animation: none;
+  }
 }

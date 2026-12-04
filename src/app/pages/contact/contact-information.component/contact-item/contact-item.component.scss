@@ -1,43 +1,71 @@
-@use "../../../../../styles/colors" as *;
+@use "../../../../../styles/index" as styles;
 
 .contact-info-container {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid styles.$line;
   font-size: 1rem;
-  flex-wrap: wrap;
 
   .label {
-    font-weight: 500;
     display: flex;
     align-items: center;
+    color: styles.$ink-soft;
+    font-weight: 600;
     white-space: nowrap;
 
-
     i.bi {
-      font-size: 1.2rem;
-      color: $primary;
-      margin-left: 0.5rem;
+      display: inline-flex;
+      order: -1;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      margin: 0 0.65rem 0 0 !important;
+      border-radius: 10px;
+      background: styles.$accent-soft;
+      color: styles.$accent-deep;
+      font-size: 1rem;
     }
   }
 
+  // The icon now leads the row, the colon is no longer needed
   .colon {
-    margin-left: 0.25rem;
-    font-weight: bold;
+    display: none;
   }
 
   .value {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    color: styles.$ink;
 
     span {
-      font-weight: 500;
+      font-weight: 600;
+    }
+
+    a {
+      font-weight: 600;
     }
 
     .btn {
-      padding: 0.25rem 0.5rem;
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: styles.$ink-soft;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background: styles.$accent-soft;
+        color: styles.$accent-deep;
+      }
 
       i {
-        font-size: 1rem;
+        font-size: 0.95rem;
       }
     }
   }

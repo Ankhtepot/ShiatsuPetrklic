@@ -5,25 +5,35 @@ $fade-time: 0.3s;
 
 :host {
   display: block;
-  margin-block: 0.75rem;
+  margin-block: 0.6rem;
 }
 
 // The field around the button – grows to the height of the answer
 .faq {
   display: grid;
   grid-template-rows: auto 0fr;
-  padding: 0.5rem;
-  border: 1px solid rgba(styles.$text-on-orange, 0.15);
-  border-radius: 1rem;
-  background: styles.$glass-white-strong;
-  box-shadow: 0 0.3rem 1rem rgba(74, 35, 90, 0.08);
+  border: 1px solid styles.$line;
+  border-radius: styles.$radius-md;
+  background: rgba(255, 255, 255, 0.7);
   text-align: left;
   // Closing: wait for the text to fade out, then shrink
-  transition: grid-template-rows $grow-time ease $fade-time;
+  transition:
+    grid-template-rows $grow-time ease $fade-time,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &:hover {
+    border-color: rgba(styles.$accent, 0.25);
+    background: rgba(255, 255, 255, 0.9);
+  }
 }
 
 .faq--expanded {
   grid-template-rows: auto 1fr;
+  border-color: rgba(styles.$accent, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: styles.$shadow-soft;
   // Opening: grow immediately
   transition-delay: 0s;
 }
@@ -33,37 +43,45 @@ $fade-time: 0.3s;
   font: inherit;
 }
 
-// Standard .custom-button (src/styles/_buttons.scss) in the purple of the other buttons (e.g. event previous/next);
-// it never changes, only the icon and the field around it
 .faq__button {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.6em;
+  gap: 1rem;
   width: 100%;
+  padding: 1rem 1.15rem 1rem 1.35rem;
   border: 0;
-  background-color: styles.$light-purple;
-  color: styles.$text-on-orange;
+  border-radius: styles.$radius-md;
+  background: transparent;
+  color: styles.$ink;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
+  cursor: pointer;
 }
 
-// Badge shaped like span-expandable's, in the button's purple
 .faq__badge {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1em;
-  height: 1em;
-  padding: 0.18em;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
-  border: 1px solid rgba(styles.$text-on-orange, 0.28);
-  background: rgba(255, 255, 255, 0.92);
-  color: styles.$text-on-orange;
-  box-shadow: 0 0.08em 0.24em rgba(74, 35, 90, 0.12);
-  font-size: 0.82em;
-  line-height: 1;
+  background: styles.$accent-soft;
+  color: styles.$accent-deep;
+  font-size: 0.85rem;
+  transition: transform $grow-time styles.$ease-out, background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq__button:hover .faq__badge {
+  background: rgba(styles.$accent-light, 0.35);
+}
+
+.faq--expanded .faq__badge {
+  transform: rotate(180deg);
+  background: styles.$accent;
+  color: #fff;
 }
 
 .faq__panel {
@@ -73,9 +91,9 @@ $fade-time: 0.3s;
 
 // Text fades in only after the field has fully grown
 .faq__panel-inner {
-  padding: 0.75rem 0.7rem 0.25rem;
-  color: styles.$text-on-orange;
-  line-height: 1.5;
+  padding: 0 1.35rem 1.25rem;
+  color: styles.$ink-soft;
+  line-height: 1.75;
   opacity: 0;
   visibility: hidden;
   transition: opacity $fade-time ease, visibility 0s linear $fade-time;

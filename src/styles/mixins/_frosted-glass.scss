@@ -1,11 +1,12 @@
-$shadow-color: rgba(255, 255, 255, 0.6);
+@use '../colors' as *;
+@use '../tokens' as *;
 
-@mixin frosted-glass($blur: 5px, $radius: 20px) {
-  background-color: rgba(255, 255, 255, 0.7);;
-  //backdrop-filter: blur($blur);
-  -webkit-backdrop-filter: blur($blur); // For Safari
+// Soft translucent surface with a real background blur
+@mixin frosted-glass($blur: 18px, $radius: $radius-lg) {
+  background-color: $surface;
+  backdrop-filter: blur($blur) saturate(1.15);
+  -webkit-backdrop-filter: blur($blur) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: $radius;
-  box-shadow: 1px -1px 49px 34px $shadow-color;
-  -webkit-box-shadow: 1px -1px 49px 34px $shadow-color;
-  -moz-box-shadow: 1px -1px 49px 34px $shadow-color;
+  box-shadow: $shadow-soft;
 }

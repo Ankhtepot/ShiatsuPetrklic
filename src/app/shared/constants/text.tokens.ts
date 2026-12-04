@@ -142,6 +142,7 @@ export enum T {
   write_me = 'write_me',
   shibari_intro_prefix = "shibari_intro_prefix",
   home_title = 'home_title',
+  home_eyebrow = 'home_eyebrow',
   about_me_page_heading = 'about_me_page_heading',
   contact_page_heading = 'contact_page_heading',
   events_page_heading = 'events_page_heading',

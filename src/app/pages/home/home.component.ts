@@ -6,11 +6,7 @@ import {ContentCardComponent} from '../../Components/content-card/content-card.c
 import {QuoteStripComponent} from '../../Components/quote-strip/quote-strip.component';
 import {getTestimonials} from '../../shared/data/testimonials';
 import {randomizeArray} from '../../shared/utilities/randomize';
-import {
-  QuoteColorConfiguration,
-  QuoteStripSimpleComponent
-} from '../../Components/quote-strip-simple/quote-strip-simple.component';
-import {AppColors} from '../../../styles/colors.gen';
+import {QuoteStripSimpleComponent} from '../../Components/quote-strip-simple/quote-strip-simple.component';
 import {SeoService} from '../../services/seo.service';
 import {EPages, NavigationLinkService} from '../../services/navigation-link.service';
 import {TextService} from '../../services/text.service';
@@ -39,14 +35,6 @@ function fullYearsSince(start: Date): number {
 })
 export class HomeComponent implements OnInit {
   protected readonly T = T;
-
-  quoteColorConfiguration: QuoteColorConfiguration = {
-    backgroundColor: AppColors.glassWhiteSoft,
-    textColor: '#555555',
-    quoteMarkColor: '#777',
-    footerColor: '#595959', // #888 failed WCAG contrast on the light card
-    verticalMarkColor: '#cccccc',
-  };
 
   readonly faqItems = [
     {question: T.faq_q1, answer: T.faq_a1},
