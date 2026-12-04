@@ -21,6 +21,7 @@ import {TextPipe} from '../../pipes/text.pipe';
 import {EPages} from '../../services/navigation-link.service';
 import {SeoService} from '../../services/seo.service';
 import {TextService} from '../../services/text.service';
+import {PriceService} from '../../services/price.service';
 import {T} from '../../shared/constants/text.tokens';
 import {getShibariPricingTableData} from '../../shared/data/pricing';
 import {DanceTantraSection} from '../../shared/models/common';
@@ -61,7 +62,8 @@ export class ServicesComponent implements OnInit, AfterViewInit {
 
   readonly showFloatingNavigation = signal(false);
   readonly floatingNavigationTop = signal(0);
-  protected readonly shibariPricingData = computed(() => getShibariPricingTableData(this.textService));
+  private readonly prices = inject(PriceService);
+  protected readonly shibariPricingData = computed(() => getShibariPricingTableData(this.textService, this.prices));
 
   constructor(private seo: SeoService, private textService: TextService) {
     effect(() => {

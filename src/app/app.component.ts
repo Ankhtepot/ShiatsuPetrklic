@@ -13,11 +13,12 @@ import {ELanguage, LanguageService} from './services/language.service';
 import {GoogleAnalyticsService} from './services/google-analytics.service';
 import {NgStyle} from '@angular/common';
 import {FooterComponent} from './Components/footer/footer.component';
+import {SaleBannerComponent} from './Components/sale-banner/sale-banner.component';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet, HeaderProfessionalComponent, BackgroundTiledComponent, InConstructionComponent, NgStyle],
-  imports: [RouterOutlet, HeaderProfessionalComponent, NgStyle, FooterComponent],
+  imports: [RouterOutlet, HeaderProfessionalComponent, NgStyle, FooterComponent, SaleBannerComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true

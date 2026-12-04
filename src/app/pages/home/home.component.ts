@@ -14,6 +14,7 @@ import {AppColors} from '../../../styles/colors.gen';
 import {SeoService} from '../../services/seo.service';
 import {EPages, NavigationLinkService} from '../../services/navigation-link.service';
 import {TextService} from '../../services/text.service';
+import {PriceService} from '../../services/price.service';
 import {PricingTableComponent} from '../../Components/pricing-table/pricing-table.component';
 import {getShiatsuPricingTableData} from '../../shared/data/pricing';
 import {ButtonFaqComponent} from '../../Components/button-faq/button-faq.component';
@@ -65,10 +66,12 @@ export class HomeComponent implements OnInit {
     this.textService.get(T.home_training).replace('{years}', String(fullYearsSince(PRACTICE_START)))
   );
 
+  private readonly prices = inject(PriceService);
+
   constructor(private seo: SeoService, private textService: TextService) {}
 
   readonly pricingData = computed(() => ({
-    ...getShiatsuPricingTableData(this.textService),
+    ...getShiatsuPricingTableData(this.textService, this.prices),
     introHtml: `<p class="lead">${this.textService.get(T.home_pricing_intro)}</p>`
   }));
 

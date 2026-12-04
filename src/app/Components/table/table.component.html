@@ -23,8 +23,22 @@
     <tbody>
       @for (row of data.rows; track row) {
         <tr>
-          @for (cell of row; track cell) {
-            <td>{{ cell }}</td>
+          @for (cell of row; track $index) {
+            @if (isPriceCell(cell)) {
+              <td [class.price-cell--sale]="!!cell.regular">
+                @if (cell.regular) {
+                  <span class="price-cell">
+                    <del class="price-cell__regular">{{ cell.regular }}</del>
+                    <strong class="price-cell__current">{{ cell.current }}</strong>
+                    <span class="price-cell__badge">{{ cell.badge }}</span>
+                  </span>
+                } @else {
+                  {{ cell.current }}
+                }
+              </td>
+            } @else {
+              <td>{{ cell }}</td>
+            }
           }
           @if (row.length < columnCount()) {
             @for (_ of Array(columnCount() - row.length); track $index) {

@@ -1,8 +1,12 @@
 import {EHeaderPosition, TableData} from '../../Components/table/table.component';
 import {TextService} from '../../services/text.service';
+import {PriceService} from '../../services/price.service';
 import {T} from '../constants/text.tokens';
+import {EPrice} from './prices';
 
-export function getShiatsuPricingTableData(textService: TextService): TableData {
+// Amounts and sales live in ./prices.ts; translations only hold the wording around them ({total}, {perSession})
+
+export function getShiatsuPricingTableData(textService: TextService, prices: PriceService): TableData {
   return {
     title: textService.get(T.pricing_shiatsu_table_title),
     headerPosition: EHeaderPosition.Center,
@@ -10,21 +14,21 @@ export function getShiatsuPricingTableData(textService: TextService): TableData 
     rows: [
       [
         textService.get(T.pricing_shiatsu_row_1_description),
-        textService.get(T.pricing_1200kc)
+        prices.cell(EPrice.ShiatsuSingle)
       ],
       [
         textService.get(T.pricing_shiatsu_row_2_description),
-        textService.get(T.pricing_shiatsu_row_2_price)
+        prices.cell(EPrice.ShiatsuPackage2, textService.get(T.pricing_shiatsu_row_2_price))
       ],
       [
         textService.get(T.pricing_shiatsu_row_3_description),
-        textService.get(T.pricing_shiatsu_row_3_price)
+        prices.cell(EPrice.ShiatsuPackage4, textService.get(T.pricing_shiatsu_row_3_price))
       ]
     ]
   };
 }
 
-export function getShibariPricingTableData(textService: TextService): TableData {
+export function getShibariPricingTableData(textService: TextService, prices: PriceService): TableData {
   return {
     title: textService.get(T.pricing_shibari_table_title),
     headerPosition: EHeaderPosition.Center,
@@ -32,11 +36,11 @@ export function getShibariPricingTableData(textService: TextService): TableData 
     rows: [
       [
         textService.get(T.pricing_shibari_row_1_description),
-        textService.get(T.pricing_1500kc)
+        prices.cell(EPrice.ShibariIntro)
       ],
       [
         textService.get(T.pricing_shibari_row_2_description),
-        textService.get(T.pricing_2500kc)
+        prices.cell(EPrice.Shibari90)
       ],
     ]
   };

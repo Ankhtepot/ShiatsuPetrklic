@@ -2,17 +2,10 @@ import { Injectable, computed, inject } from '@angular/core';
 import { LanguageService } from './language.service';
 import { T } from '../shared/constants/text.tokens';
 import { TextService } from './text.service';
+import { EPages } from '../shared/constants/pages';
 
-export enum EPages {
-  Home = 'home',
-  AboutMe = 'about-me',
-  Testimonials = 'testimonials',
-  Pricing = 'pricing',
-  Services = 'dance-tantra',
-  Events = 'events',
-  Contact = 'contact',
-  NotFound = 'not-found',
-}
+// Lives in its own file so data files can use it without pulling in services (circular imports)
+export { EPages };
 
 export interface HeaderLinkConfiguration {
   navigationString: string;

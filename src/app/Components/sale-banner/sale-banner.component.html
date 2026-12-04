@@ -1,0 +1,43 @@
+@for (banner of banners(); track banner.id) {
+  <aside class="sale-banner" [attr.aria-label]="T.sale_banner_label | text">
+    <div class="sale-banner__inner">
+      <i class="bi bi-stars sale-banner__sparkle sale-banner__sparkle--1" aria-hidden="true"></i>
+      <i class="bi bi-stars sale-banner__sparkle sale-banner__sparkle--2" aria-hidden="true"></i>
+      <i class="bi bi-star-fill sale-banner__sparkle sale-banner__sparkle--3" aria-hidden="true"></i>
+
+      <div class="sale-banner__badge" aria-hidden="true">
+        <span class="sale-banner__badge-value">−{{ banner.percentOff }}<small>%</small></span>
+      </div>
+
+      <div class="sale-banner__body">
+        <p class="sale-banner__eyebrow"><i class="bi bi-gift" aria-hidden="true"></i> {{ banner.eyebrow }}</p>
+        <p class="sale-banner__title">
+          <span class="visually-hidden">−{{ banner.percentOff }} % </span>{{ banner.title }}
+        </p>
+        <p class="sale-banner__text">{{ banner.text }}</p>
+        <div class="sale-banner__meta">
+          <span class="sale-banner__pill">
+            <i class="bi bi-calendar-heart" aria-hidden="true"></i> {{ banner.dateRange }}
+          </span>
+          <span class="sale-banner__pill sale-banner__pill--countdown">
+            <i class="bi bi-hourglass-split" aria-hidden="true"></i> {{ banner.countdown }}
+          </span>
+        </div>
+      </div>
+
+      <nav class="sale-banner__links">
+        @for (link of banner.links; track link.path + link.fragment) {
+          <a
+            class="sale-banner__link"
+            [routerLink]="link.path"
+            [fragment]="link.fragment"
+            (click)="scrollAfterNavigation($event, link.fragment)"
+          >
+            <span>{{ link.label }}</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
+      </nav>
+    </div>
+  </aside>
+}

@@ -9,6 +9,11 @@ body {
   color: styles.$text-on-orange !important;
 }
 
+// A running sale banner already clears the fixed header, so the page's first card only needs a small gap
+app-sale-banner.is-active ~ * > app-content-card:first-child > .content {
+  margin-top: 2rem;
+}
+
 h1, h2, h3, h4 {
   font-family: "Dosis", sans-serif;
   color: styles.$text-on_text_background !important;

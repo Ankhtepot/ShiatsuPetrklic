@@ -1,12 +1,16 @@
 import { Component, Input, computed } from '@angular/core';
 import {CommonModule} from '@angular/common';
+import {PriceCell} from '../../services/price.service';
+
+/** Plain text, or a price that may be discounted (rendered with the regular price struck through) */
+export type TableCell = string | PriceCell;
 
 export interface TableData {
   title: string;
   introHtml?: string;
   headers?: string[];
   headerPosition?: EHeaderPosition;
-  rows: string[][];
+  rows: TableCell[][];
 }
 
 export enum EHeaderPosition {
@@ -41,5 +45,9 @@ export class TableComponent {
     return Math.max(...this.data.rows.map(row => row.length));
   });
   protected readonly Array = Array;
+
+  protected isPriceCell(cell: TableCell): cell is PriceCell {
+    return typeof cell !== 'string';
+  }
   protected readonly EHeaderPosition = EHeaderPosition;
 }

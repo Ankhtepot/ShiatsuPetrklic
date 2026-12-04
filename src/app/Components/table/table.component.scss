@@ -36,3 +36,39 @@
     border-right: none;
   }
 }
+
+// Discounted price (see PriceService.cell)
+.soft-table td.price-cell--sale {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba($orange-soft, 0.95));
+}
+
+.price-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.6rem;
+}
+
+.price-cell__regular {
+  color: rgba($text-on-orange, 0.55);
+  text-decoration-color: rgba($text-on-text_background, 0.8);
+  text-decoration-thickness: 2px;
+}
+
+.price-cell__current {
+  font-size: 1.15em;
+  color: $text-on-text_background;
+}
+
+.price-cell__badge {
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $orange-gradient-start, #d4407a);
+  box-shadow: 0 4px 12px rgba(212, 64, 122, 0.3);
+  color: white;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
