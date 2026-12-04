@@ -4,7 +4,7 @@ import {EPages} from '../../services/navigation-link.service';
 import {SeoService} from '../../services/seo.service';
 import {T} from '../../shared/constants/text.tokens';
 import {EventData} from '../../shared/models/event-data';
-import {getEvents} from '../../shared/data/events';
+import {getEvents, getUpcomingEvents} from '../../shared/data/events';
 import {EventCardComponent} from '../../Components/event-card/event-card.component';
 import {TextPipe} from '../../pipes/text.pipe';
 
@@ -36,20 +36,10 @@ export class EventsComponent implements OnInit {
 
   private categorizeEvents(): void {
     const currentDate = new Date();
-    this.upcomingEvents = [];
-    this.pastEvents = [];
-
-    getEvents().forEach(event => {
-      if (event.date >= currentDate) {
-        this.upcomingEvents.push(event);
-      } else {
-        this.pastEvents.push(event);
-      }
-    });
-
-    // Sort events by date
-    this.upcomingEvents.sort((a, b) => a.date.getTime() - b.date.getTime());
-    this.pastEvents.sort((a, b) => b.date.getTime() - a.date.getTime());
+    this.upcomingEvents = getUpcomingEvents(currentDate);
+    this.pastEvents = getEvents()
+      .filter(event => event.date < currentDate)
+      .sort((a, b) => b.date.getTime() - a.date.getTime());
   }
 
   protected readonly T = T;

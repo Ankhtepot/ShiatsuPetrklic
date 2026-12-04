@@ -5,7 +5,14 @@ export function getEvents(): EventData[] {
   return events;
 }
 
-export const getEventById = (id: string): EventData | undefined =>{
+// Events that haven't started yet, soonest first
+export function getUpcomingEvents(now = new Date()): EventData[] {
+  return events
+    .filter(event => event.date >= now)
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
+export const getEventById =(id: string): EventData | undefined =>{
   return events.find(event => event.id === id);
 }
 
@@ -239,7 +246,7 @@ const events: EventData[] = [
     descriptionEn: '',
     imageUrl: 'images/events/tantric_circle.webp',
     miniatureUrl: 'images/events/miniatures/tantric_circle.webp',
-    postEventTextCs: "Večer proběhl v příjemné atmosféře, sešla se úžasná skupina lidí v pozornosti a respektu k sobě navzájem. Bylo to krásné setkání a věřím, že přání účastníků byly naplněny. Děkuji všem za účast, byli jste skvělí!",
+    postEventTextCs: undefined,
     postEventTextEn: undefined,
     contentItems: [
       {

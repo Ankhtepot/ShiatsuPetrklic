@@ -26,8 +26,11 @@
 </div>
 
 <div class="sections-stack">
+  <app-upcoming-events popIn />
+
   @for (section of sections(); track section.id) {
     <app-soft-topic-card
+      popIn
       [anchorId]="section.id"
       [icon]="section.icon"
       [eyebrow]="section.eyebrow"

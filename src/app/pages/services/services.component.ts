@@ -26,6 +26,8 @@ import {getShibariPricingTableData} from '../../shared/data/pricing';
 import {DanceTantraSection} from '../../shared/models/common';
 import {SpanExpandableComponent} from '../../Components/span-expandable/span-expandable.component';
 import {ServicesNavigation} from './services-navigation/services-navigation';
+import {UpcomingEventsComponent} from '../../Components/upcoming-events/upcoming-events.component';
+import {PopInDirective} from '../../shared/directives/pop-in.directive';
 
 @Component({
   selector: 'app-services',
@@ -35,7 +37,9 @@ import {ServicesNavigation} from './services-navigation/services-navigation';
     SoftTopicCardComponent,
     PricingTableComponent,
     SpanExpandableComponent,
-    ServicesNavigation
+    ServicesNavigation,
+    UpcomingEventsComponent,
+    PopInDirective
   ],
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss'],

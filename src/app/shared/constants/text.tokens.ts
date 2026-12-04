@@ -139,6 +139,7 @@ export enum T {
   tanec_tantra_section_3_title = 'tanec_tantra_section_3_title',
   tanec_tantra_section_4_eyebrow = 'tanec_tantra_section_4_eyebrow',
   tanec_tantra_section_4_title = 'tanec_tantra_section_4_title',
+  upcoming_events_eyebrow = 'upcoming_events_eyebrow',
   testimonials_anchor = 'testimonials_anchor',
   testimonials_header = 'testimonials_header',
   testimonials_page_description = 'testimonials_page_description',

@@ -1,0 +1,107 @@
+@use "../../../styles/index" as styles;
+
+// Mirrors the soft-topic-card look so the block sits naturally among the Tanec & Tantra sections
+
+:host {
+  display: block;
+}
+
+// No upcoming events: drop out of the layout entirely (no grid gap left behind)
+:host(.is-empty) {
+  display: none;
+}
+
+.upcoming-events {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  scroll-margin-top: 210px;
+}
+
+.upcoming-events__shell {
+  @include styles.frosted-glass(10px, 28px);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 216, 176, 0.5)),
+    rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: styles.$text-on-orange;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(194, 177, 200, 0.35), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.upcoming-events__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.upcoming-events__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(194, 177, 200, 0.7));
+  box-shadow: 0 14px 32px rgba(74, 35, 90, 0.12);
+  color: styles.$text-on-text_background;
+  font-size: 1.5rem;
+}
+
+.upcoming-events__title-block h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: styles.$text-on-text_background;
+}
+
+.upcoming-events__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(74, 35, 90, 0.75);
+}
+
+.upcoming-events__list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .upcoming-events {
+    width: min(100%, calc(100% - 1rem));
+    scroll-margin-top: 185px;
+  }
+
+  .upcoming-events__shell {
+    padding: 1.4rem;
+    border-radius: 24px;
+  }
+
+  .upcoming-events__header {
+    align-items: flex-start;
+  }
+
+  .upcoming-events__icon {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+}

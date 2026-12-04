@@ -1,0 +1,22 @@
+@if (events.length) {
+  <section class="upcoming-events" [attr.id]="anchorId">
+    <div class="upcoming-events__shell">
+      <div class="upcoming-events__header">
+        <div class="upcoming-events__icon" aria-hidden="true">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+
+        <div class="upcoming-events__title-block">
+          <p class="upcoming-events__eyebrow">{{ T.upcoming_events_eyebrow | text }}</p>
+          <h2>{{ T.events_upcoming | text }}</h2>
+        </div>
+      </div>
+
+      <div class="upcoming-events__list">
+        @for (event of events; track event.id) {
+          <app-event-card [event]="event"/>
+        }
+      </div>
+    </div>
+  </section>
+}

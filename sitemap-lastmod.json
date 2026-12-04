@@ -12,8 +12,8 @@
     "lastmod": "2026-11-10"
   },
   "/cs/events": {
-    "hash": "c86e713816b81232",
-    "lastmod": "2026-10-13"
+    "hash": "78cbe2ec56b4e7b8",
+    "lastmod": "2026-11-23"
   },
   "/cs/events/details/Pezinok-1": {
     "hash": "9bb1a454043d21f2",
@@ -39,6 +39,10 @@
     "hash": "7666d2e8b5d0ffd8",
     "lastmod": "2026-10-13"
   },
+  "/cs/events/details/TV-6": {
+    "hash": "222dc5b92c7413c1",
+    "lastmod": "2026-11-23"
+  },
   "/cs/home": {
     "hash": "7190993d1fa97734",
     "lastmod": "2026-10-13"
@@ -60,8 +64,8 @@
     "lastmod": "2026-11-10"
   },
   "/en/events": {
-    "hash": "15eecf334b2ad042",
-    "lastmod": "2026-10-13"
+    "hash": "5659c5fb324b07df",
+    "lastmod": "2026-11-23"
   },
   "/en/events/details/Pezinok-1": {
     "hash": "376e2ca2049f6426",
@@ -86,6 +90,10 @@
   "/en/events/details/TV-5": {
     "hash": "bc33ef1deb2fa970",
     "lastmod": "2026-10-13"
+  },
+  "/en/events/details/TV-6": {
+    "hash": "442dceb60ebc43ab",
+    "lastmod": "2026-11-23"
   },
   "/en/home": {
     "hash": "59fdf8a92023419c",
