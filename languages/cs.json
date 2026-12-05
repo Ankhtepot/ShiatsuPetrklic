@@ -51,7 +51,7 @@
   "faq_q6": "Je Shiatsu vhodné v těhotenství?",
   "faq_a6": "Shiatsu je možné i v těhotenství, je ale důležité mě o něm informovat a říct mi, v kterém týdnu jste. Některé techniky upravím nebo vynechám, aby bylo ošetření bezpečné a pohodlné pro matku i dítě. Před ošetřením v těhotenství vždy doporučuji konzultaci s lékařem.",
   "faq_q7": "Kolik stojí ošetření Shiatsu?",
-  "faq_a7": "Jednotlivé ošetření stojí {price:shiatsu-single}. Výhodnější jsou předplacené balíčky – například 4 ošetření za {price:shiatsu-package-4}, kdy jedno ošetření vyjde na {sessionPrice:shiatsu-package-4}.",
+  "faq_a7": "Jednotlivé ošetření stojí {price:shiatsu-single}. Pro pravidelná ošetření se vyplatí předplacené balíčky – například 4 ošetření za {price:shiatsu-package-4}, tedy {sessionPrice:shiatsu-package-4} za jedno ošetření, a to po celý rok.",
   "faq_q8": "Jak se objednat na Shiatsu?",
   "faq_a8": "Objednat se můžete telefonicky na čísle +420 775 915 121, e-mailem na shiatsu@napismi.cz, přes formulář na stránce Kontakt nebo jakýmkoliv jiným způsobem, na kterém se domluvíme.",
   "faq_cta": "Objednat se",
@@ -75,7 +75,7 @@
   "home_medical_note": "Shiatsu nenahrazuje lékařskou péči.",
   "home_page_description": "Tradiční japonská masáž Shiatsu v Brně. Úleva od bolesti zad, stresu, únavy i nespavosti. Ošetření za {regularPrice:shiatsu-single}, v balíčku od {regularSessionPrice:shiatsu-package-4}. Objednejte se.",
   "home_page_title": "Shiatsu Brno – japonská masáž | Petrklíč",
-  "home_pricing_intro": "Pokud si přejete věnovat si pravidelnou péči, cenu za jednotlivé ošetření následují i výhodnější balíčky.",
+  "home_pricing_intro": "Pokud si přejete věnovat si pravidelnou péči, můžete si u mne zakoupit balíčky ošetření za výhodnější ceny.",
   "home_pricing_title": "Ceník Shiatsu",
   "home_quote_source": "Japonské ministerstvo zdravotnictví, Prosinec 1957",
   "home_quote_text": "Techniky shiatsu spočívají v působení tlaku prstů a dlaní maséra na určité části povrchu těla pro účely obnovení rovnováhy v těle a ke zlepšení zdraví. Je to rovněž metoda napomáhající při léčbě některých nemocí.",
@@ -131,7 +131,7 @@
   "tanec_tantra_page_eyebrow": "Prostor pro jemnost, pohyb a vědomý dotek",
   "tanec_tantra_page_heading": "Tanec & Tantra",
   "tanec_tantra_page_intro_1": "Tato část je věnovaná službám, ve kterých se propojuje práce s tělem, dechem, pozorností a vztahem k sobě. Každá forma má svůj vlastní rytmus, ale společným základem je citlivost, respekt k hranicím a individuální přístup.",
-  "tanec_tantra_page_intro_2": "Můžete si vybrat individuální práci i jemné objevování skrze pohyb a dotek. Níže najdete čtyři směry, které na sebe navazují a současně mohou stát každý sám za sebe.",
+  "tanec_tantra_page_intro_2": "Můžete si vybrat individuální práci i jemné objevování skrze pohyb a dotek. Níže najdete směry, které na sebe navazují a současně mohou stát každý sám za sebe.",
   "tanec_tantra_section_1_eyebrow": "Jemnost, přítomnost, důvěra",
   "tanec_tantra_section_1_title": "Tantrické masáže",
   "tanec_tantra_section_2_eyebrow": "Opora, hranice, odevzdání",
@@ -155,5 +155,7 @@
   "sale_banner_label": "Aktuální akce",
   "sale_last_day": "Poslední den!",
   "sale_days_left_2_4": "Zbývají {days} dny",
-  "sale_days_left_5": "Zbývá {days} dní"
+  "sale_days_left_5": "Zbývá {days} dní",
+  "sale_price_inline": "<strong>{current}</strong> místo <del>{regular}</del> (akční cena do {until})",
+  "home_eyebrow": "Tradiční japonská masáž v Brně"
 }

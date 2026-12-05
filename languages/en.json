@@ -51,7 +51,7 @@
   "faq_q6": "Is Shiatsu suitable during pregnancy?",
   "faq_a6": "Shiatsu is possible during pregnancy, but it is important to let me know and tell me how far along you are. I adapt or leave out some techniques to keep the treatment safe and comfortable for both mother and baby. I always recommend consulting your doctor before a treatment during pregnancy.",
   "faq_q7": "How much does a Shiatsu treatment cost?",
-  "faq_a7": "A single treatment costs {price:shiatsu-single}. Prepaid packages are cheaper – for example 4 treatments for {price:shiatsu-package-4}, which makes one treatment {sessionPrice:shiatsu-package-4}.",
+  "faq_a7": "A single treatment costs {price:shiatsu-single}. Prepaid packages pay off for regular treatments – for example 4 treatments for {price:shiatsu-package-4}, which is {sessionPrice:shiatsu-package-4} per treatment, all year round.",
   "faq_q8": "How do I book a Shiatsu treatment?",
   "faq_a8": "You can book by phone at +420 775 915 121, by e-mail at shiatsu@napismi.cz, via the form on the Contact page, or any other way we agree on.",
   "faq_cta": "Book a treatment",
@@ -75,7 +75,7 @@
   "home_medical_note": "Shiatsu does not replace medical care.",
   "home_page_description": "Traditional Japanese Shiatsu massage in Brno. Relief from back pain, stress, fatigue and insomnia. A treatment costs {regularPrice:shiatsu-single}, from {regularSessionPrice:shiatsu-package-4} in a package. Book now.",
   "home_page_title": "Shiatsu Brno – Japanese Massage | Petrklíč",
-  "home_pricing_intro": "In case you would like to reward yourself with regular care, the price for individual treatments is followed by more advantageous packages.",
+  "home_pricing_intro": "In case you would like to reward yourself with regular care, you can buy treatment packages from me at better prices.",
   "home_pricing_title": "Shiatsu Pricing",
   "home_quote_source": "Japanese Ministry of Health, December 1957",
   "home_quote_text": "Shiatsu techniques involve applying pressure with the masseur's fingers and palms to specific areas on the body surface to restore balance and improve health. It is also a method that supports the treatment of certain illnesses.",
@@ -131,7 +131,7 @@
   "tanec_tantra_page_eyebrow": "A space for softness, movement and conscious touch",
   "tanec_tantra_page_heading": "Dance & Tantra",
   "tanec_tantra_page_intro_1": "This page is dedicated to sessions where bodywork, breath, attention and relationship to self can meet. Each form has its own rhythm, yet they all share sensitivity, respect for boundaries and a safe pace.",
-  "tanec_tantra_page_intro_2": "You can choose one-to-one work as well as gentle exploration through movement and touch. Below you will find four directions that complement one another while each can also stand on its own.",
+  "tanec_tantra_page_intro_2": "You can choose one-to-one work as well as gentle exploration through movement and touch. Below you will find directions that complement one another while each can also stand on its own.",
   "tanec_tantra_section_1_eyebrow": "Softness, presence, trust",
   "tanec_tantra_section_1_title": "Tantric massages",
   "tanec_tantra_section_2_eyebrow": "Support, boundaries, surrender",
@@ -155,5 +155,7 @@
   "sale_banner_label": "Current offer",
   "sale_last_day": "Last day!",
   "sale_days_left_2_4": "{days} days left",
-  "sale_days_left_5": "{days} days left"
+  "sale_days_left_5": "{days} days left",
+  "sale_price_inline": "<strong>{current}</strong> instead of <del>{regular}</del> (sale price until {until})",
+  "home_eyebrow": "Traditional Japanese massage in Brno"
 }
