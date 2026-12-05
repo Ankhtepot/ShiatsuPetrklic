@@ -11,7 +11,7 @@
     height: 40px;
     padding: 0 0.7rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: styles.$radius-md;
     background: transparent;
     color: styles.$ink-soft;
     transition: background-color 0.25s ease;
@@ -21,7 +21,7 @@
       height: 24px;
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(58, 42, 63, 0.2);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(43, 31, 48, 0.2);
     }
 
     .dropdown-text {
@@ -46,11 +46,11 @@
     right: 0 !important;
     min-width: 160px;
     padding: 0.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 18px;
+    border: 1px solid styles.$line;
+    border-radius: styles.$radius-lg;
     background: rgba(styles.$sand, 0.95);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     box-shadow: styles.$shadow-lift;
 
     .dropdown-item {
@@ -58,7 +58,7 @@
       align-items: center;
       gap: 0.6rem;
       padding: 0.55rem 0.75rem;
-      border-radius: 12px;
+      border-radius: styles.$radius-md;
       color: styles.$ink;
       font-weight: 600;
 

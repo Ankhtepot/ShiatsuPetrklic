@@ -14,18 +14,18 @@
   height: styles.$header-height;
   margin: 0 auto;
   padding: 0 0.6rem 0 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 999px;
-  background: rgba(styles.$sand, 0.72);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  box-shadow: 0 10px 30px -18px rgba(58, 42, 63, 0.35);
+  border: 1px solid styles.$line;
+  border-radius: styles.$radius-md;
+  background: rgba(styles.$sand, 0.97);
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  box-shadow: 0 10px 30px -18px rgba(43, 31, 48, 0.35);
   view-transition-name: site-header;
   transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.35s styles.$ease-out;
 
   &.header--scrolled {
-    background: rgba(styles.$sand, 0.88);
-    box-shadow: 0 16px 40px -20px rgba(58, 42, 63, 0.45);
+    background: rgba(styles.$sand, 0.97);
+    box-shadow: 0 16px 40px -20px rgba(43, 31, 48, 0.45);
   }
 }
 
@@ -55,7 +55,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  box-shadow: 0 4px 12px -4px rgba(58, 42, 63, 0.35);
+  box-shadow: 0 4px 12px -4px rgba(43, 31, 48, 0.35);
   transition: transform 0.6s styles.$ease-out;
 }
 
@@ -80,7 +80,7 @@
 .header__link {
   position: relative;
   padding: 0.5rem 0.95rem;
-  border-radius: 999px;
+  border-radius: styles.$radius-md;
   color: styles.$ink-soft;
   font-size: 0.95rem;
   font-weight: 600;
@@ -196,11 +196,11 @@
   gap: 0.15rem;
   min-width: 220px;
   padding: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 22px;
-  background: rgba(styles.$sand, 0.92);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid styles.$line;
+  border-radius: styles.$radius-lg;
+  background: rgba(styles.$sand, 0.97);
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
   box-shadow: styles.$shadow-lift;
   transform-origin: top right;
   animation: menu-in 0.3s styles.$ease-out;
@@ -208,7 +208,7 @@
 
 .mobile-menu__link {
   padding: 0.75rem 1rem;
-  border-radius: 14px;
+  border-radius: styles.$radius-md;
   color: styles.$ink;
   font-weight: 600;
   text-decoration: none;

@@ -7,7 +7,7 @@ h2 {
 
 .map-container {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid styles.$line;
   border-radius: styles.$radius-md;
   box-shadow: styles.$shadow-soft;
 

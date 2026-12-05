@@ -1,7 +1,7 @@
 @use "../../../styles/index" as styles;
 
 .footer {
-  @include styles.frosted-glass(18px, 24px);
+  @include styles.frosted-glass;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

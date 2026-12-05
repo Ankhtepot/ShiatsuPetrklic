@@ -37,7 +37,7 @@
   width: 100%;
   display: block;
   padding: 0.5rem;
-  border-radius: 12px;
+  border-radius: styles.$radius-md;
 }
 
 .event-divider {
@@ -47,7 +47,7 @@
   .divider-line {
     width: 1px;
     height: 100%;
-    background: linear-gradient(180deg, transparent, rgba(58, 42, 63, 0.14) 12%, rgba(58, 42, 63, 0.14) 88%, transparent);
+    background: linear-gradient(180deg, transparent, rgba(43, 31, 48, 0.14) 12%, rgba(43, 31, 48, 0.14) 88%, transparent);
   }
 }
 

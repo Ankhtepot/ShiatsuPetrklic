@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   z-index: -2;
-  filter: saturate(0.88);
+  filter: saturate(0.95);
 }
 
 // Warm, calm veil over the photo, with two softly drifting glows
@@ -18,10 +18,10 @@
   overflow: hidden;
   background: linear-gradient(
       180deg,
-      rgba(styles.$sand, 0.82) 0%,
-      rgba(styles.$sand, 0.45) 28%,
-      rgba(styles.$sand, 0.3) 60%,
-      rgba(styles.$sand, 0.55) 100%
+      rgba(styles.$sand, 0.7) 0%,
+      rgba(styles.$sand, 0.3) 28%,
+      rgba(styles.$sand, 0.18) 60%,
+      rgba(styles.$sand, 0.4) 100%
   );
 
   &::before,
@@ -32,7 +32,7 @@
     height: 60vmax;
     border-radius: 50%;
     filter: blur(60px);
-    opacity: 0.45;
+    opacity: 0.2;
     will-change: transform;
   }
 

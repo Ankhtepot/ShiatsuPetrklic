@@ -6,8 +6,8 @@
   width: 100%;
   overflow: hidden;
   padding: 2rem 2rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 22px;
+  border: 1px solid styles.$line;
+  border-radius: styles.$radius-lg;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(styles.$lilac-soft, 0.75));
   box-shadow: styles.$shadow-soft;
   color: styles.$ink;

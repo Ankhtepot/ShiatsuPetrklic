@@ -1,12 +1,12 @@
 @use '../colors' as *;
 @use '../tokens' as *;
 
-// Soft translucent surface with a real background blur
-@mixin frosted-glass($blur: 18px, $radius: $radius-lg) {
+// Nearly opaque surface with a light background blur and a defined edge
+@mixin frosted-glass($blur: 8px, $radius: $radius-lg) {
   background-color: $surface;
   backdrop-filter: blur($blur) saturate(1.15);
   -webkit-backdrop-filter: blur($blur) saturate(1.15);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid $line;
   border-radius: $radius;
   box-shadow: $shadow-soft;
 }

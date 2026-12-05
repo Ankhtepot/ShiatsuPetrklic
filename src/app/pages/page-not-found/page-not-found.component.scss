@@ -9,7 +9,7 @@
   text-align: center;
 
   .circle-card {
-    @include styles.frosted-glass(20px, 32px);
+    @include styles.frosted-glass;
     width: min(560px, 100%);
     padding: 3rem 2.5rem;
 

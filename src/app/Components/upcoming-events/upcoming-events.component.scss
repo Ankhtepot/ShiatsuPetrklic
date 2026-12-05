@@ -18,7 +18,7 @@
 }
 
 .upcoming-events__shell {
-  @include styles.frosted-glass(18px, 28px);
+  @include styles.frosted-glass;
   position: relative;
   overflow: hidden;
   padding: 2.5rem;
@@ -49,7 +49,7 @@
   width: 56px;
   height: 56px;
   flex: 0 0 56px;
-  border-radius: 18px;
+  border-radius: styles.$radius-lg;
   background: linear-gradient(135deg, styles.$accent-soft, rgba(styles.$light-purple, 0.45));
   color: styles.$accent-deep;
   font-size: 1.4rem;
@@ -84,7 +84,7 @@
 
   .upcoming-events__shell {
     padding: 1.5rem 1.25rem;
-    border-radius: 24px;
+    border-radius: styles.$radius-lg;
   }
 
   .upcoming-events__header {
@@ -95,6 +95,6 @@
     width: 48px;
     height: 48px;
     flex-basis: 48px;
-    border-radius: 15px;
+    border-radius: styles.$radius-md;
   }
 }

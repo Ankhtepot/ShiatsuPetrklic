@@ -9,7 +9,7 @@
   gap: 0.5rem;
   padding: 0.75rem 1.6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: $radius-md;
   background: linear-gradient(135deg, $accent, $accent-light);
   color: #fff;
   font-weight: 700;

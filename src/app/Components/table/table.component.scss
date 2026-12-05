@@ -1,7 +1,7 @@
 @use '../../../styles/index' as *;
 
 .soft-table-wrapper {
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid $line;
   border-radius: $radius-md;
   background: rgba(255, 255, 255, 0.7);
   box-shadow: $shadow-soft;
@@ -95,7 +95,7 @@
 
 .price-cell__badge {
   padding: 0.15em 0.6em;
-  border-radius: 999px;
+  border-radius: $radius-md;
   background: linear-gradient(135deg, $accent-light, #c8577a);
   box-shadow: 0 4px 12px rgba(212, 64, 122, 0.3);
   color: white;

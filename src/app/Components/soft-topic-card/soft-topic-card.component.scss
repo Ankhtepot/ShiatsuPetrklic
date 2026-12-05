@@ -7,7 +7,7 @@
 }
 
 .soft-topic-card__shell {
-  @include styles.frosted-glass(18px, 28px);
+  @include styles.frosted-glass;
   position: relative;
   overflow: hidden;
   padding: 2.5rem;
@@ -38,7 +38,7 @@
   width: 56px;
   height: 56px;
   flex: 0 0 56px;
-  border-radius: 18px;
+  border-radius: styles.$radius-lg;
   background: linear-gradient(135deg, styles.$accent-soft, rgba(styles.$light-purple, 0.45));
   color: styles.$accent-deep;
   font-size: 1.4rem;
@@ -106,7 +106,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.4rem 0.9rem;
-    border-radius: 999px;
+    border-radius: styles.$radius-md;
     background: rgba(styles.$accent-soft, 0.85);
     color: styles.$accent-deep;
     font-family: styles.$font-sans;
@@ -149,7 +149,7 @@
 
   .soft-topic-card__shell {
     padding: 1.5rem 1.25rem;
-    border-radius: 24px;
+    border-radius: styles.$radius-lg;
   }
 
   .soft-topic-card__header {
@@ -160,7 +160,7 @@
     width: 48px;
     height: 48px;
     flex-basis: 48px;
-    border-radius: 15px;
+    border-radius: styles.$radius-md;
   }
 
   :host ::ng-deep .soft-topic-card__markdown {
