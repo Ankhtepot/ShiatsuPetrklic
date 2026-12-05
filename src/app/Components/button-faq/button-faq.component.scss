@@ -109,6 +109,19 @@ $fade-time: 0.3s;
   margin-bottom: 0;
 }
 
+// Sale price inside an answer (see PriceService.interpolate)
+.faq__answer ::ng-deep {
+  strong {
+    color: styles.$accent-deep;
+    font-weight: 800;
+  }
+
+  del {
+    color: styles.$ink-soft;
+    text-decoration-color: rgba(#c8577a, 0.7);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .faq,
   .faq__panel-inner,

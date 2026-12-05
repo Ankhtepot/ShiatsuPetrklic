@@ -71,8 +71,12 @@ export class PriceService {
     return {current: fill(price.current), regular: fill(price.regular), badge: `−${Math.round(price.sale.percentOff)} %`};
   }
 
-  /** Replaces price placeholders in a text, see shared/data/prices.ts */
-  interpolate(text: string): string {
+  /**
+   * Replaces price placeholders in a text, see shared/data/prices.ts.
+   * While a sale runs, {price:} and {sessionPrice:} are rendered through `saleTemplate`
+   * ({current}, {regular}, {until}), so the text says it is a sale price and shows the regular one too.
+   */
+  interpolate(text: string, saleTemplate = '{current}'): string {
     if (!text.includes('{')) {
       return text;
     }
@@ -83,8 +87,17 @@ export class PriceService {
       }
 
       const price = this.get(id as EPrice);
-      const amount = type.startsWith('regular') ? price.regular : price.current;
-      return this.format(type.endsWith('essionPrice') ? Math.round(amount / price.sessions) : amount);
+      const perSession = type.endsWith('essionPrice');
+      const amount = (value: number) => this.format(perSession ? Math.round(value / price.sessions) : value);
+
+      if (type.startsWith('regular') || !price.sale) {
+        return amount(price.regular);
+      }
+
+      return saleTemplate
+        .replace('{current}', amount(price.current))
+        .replace('{regular}', amount(price.regular))
+        .replace('{until}', this.formatLastDay(price.sale));
     });
   }
 
@@ -97,6 +110,14 @@ export class PriceService {
   /** Whole days left until the sale ends, counting today (1 = last day) */
   daysLeft(sale: Sale): number {
     return Math.max(1, Math.ceil((sale.until.getTime() - this.now()) / DAY_MS));
+  }
+
+  /** Last day of the sale (`until` is exclusive), e.g. "31. 12." / "31 Dec" */
+  private formatLastDay(sale: Sale): string {
+    const lastDay = new Date(sale.until.getTime() - 1);
+    return this.language.language() === ELanguage.En
+      ? lastDay.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})
+      : lastDay.toLocaleDateString('cs-CZ', {day: 'numeric', month: 'numeric'});
   }
 
   private saleApplies(sale: Sale, id: EPrice): boolean {

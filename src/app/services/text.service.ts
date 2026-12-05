@@ -11,6 +11,6 @@ export class TextService {
 
   public get(textEnum: T): string {
     // Texts may reference prices, e.g. {price:shiatsu-single} – see shared/data/prices.ts
-    return this.prices.interpolate(this.langService.getText(textEnum));
+    return this.prices.interpolate(this.langService.getText(textEnum), this.langService.getText(T.sale_price_inline));
   }
 }

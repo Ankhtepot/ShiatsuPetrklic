@@ -75,7 +75,8 @@ export class HomeComponent implements OnInit {
         mainEntity: this.faqItems.map(item => ({
           '@type': 'Question',
           name: this.textService.get(item.question),
-          acceptedAnswer: {'@type': 'Answer', text: this.textService.get(item.answer)}
+          // Plain text – answers may carry sale-price markup (<strong>, <del>)
+          acceptedAnswer: {'@type': 'Answer', text: this.textService.get(item.answer).replace(/<[^>]+>/g, '')}
         }))
       })
     });

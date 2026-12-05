@@ -157,4 +157,5 @@ export enum T {
   sale_last_day = 'sale_last_day',
   sale_days_left_2_4 = 'sale_days_left_2_4',
   sale_days_left_5 = 'sale_days_left_5',
+  sale_price_inline = 'sale_price_inline',
 }

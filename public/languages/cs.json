@@ -51,7 +51,7 @@
   "faq_q6": "Je Shiatsu vhodné v těhotenství?",
   "faq_a6": "Shiatsu je možné i v těhotenství, je ale důležité mě o něm informovat a říct mi, v kterém týdnu jste. Některé techniky upravím nebo vynechám, aby bylo ošetření bezpečné a pohodlné pro matku i dítě. Před ošetřením v těhotenství vždy doporučuji konzultaci s lékařem.",
   "faq_q7": "Kolik stojí ošetření Shiatsu?",
-  "faq_a7": "Jednotlivé ošetření stojí {price:shiatsu-single}. Výhodnější jsou předplacené balíčky – například 4 ošetření za {price:shiatsu-package-4}, kdy jedno ošetření vyjde na {sessionPrice:shiatsu-package-4}.",
+  "faq_a7": "Jednotlivé ošetření stojí {price:shiatsu-single}. Pro pravidelná ošetření se vyplatí předplacené balíčky – například 4 ošetření za {price:shiatsu-package-4}, tedy {sessionPrice:shiatsu-package-4} za jedno ošetření, a to po celý rok.",
   "faq_q8": "Jak se objednat na Shiatsu?",
   "faq_a8": "Objednat se můžete telefonicky na čísle +420 775 915 121, e-mailem na shiatsu@napismi.cz, přes formulář na stránce Kontakt nebo jakýmkoliv jiným způsobem, na kterém se domluvíme.",
   "faq_cta": "Objednat se",
@@ -156,5 +156,6 @@
   "sale_last_day": "Poslední den!",
   "sale_days_left_2_4": "Zbývají {days} dny",
   "sale_days_left_5": "Zbývá {days} dní",
+  "sale_price_inline": "<strong>{current}</strong> místo <del>{regular}</del> (akční cena do {until})",
   "home_eyebrow": "Tradiční japonská masáž v Brně"
 }

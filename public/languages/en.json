@@ -51,7 +51,7 @@
   "faq_q6": "Is Shiatsu suitable during pregnancy?",
   "faq_a6": "Shiatsu is possible during pregnancy, but it is important to let me know and tell me how far along you are. I adapt or leave out some techniques to keep the treatment safe and comfortable for both mother and baby. I always recommend consulting your doctor before a treatment during pregnancy.",
   "faq_q7": "How much does a Shiatsu treatment cost?",
-  "faq_a7": "A single treatment costs {price:shiatsu-single}. Prepaid packages are cheaper – for example 4 treatments for {price:shiatsu-package-4}, which makes one treatment {sessionPrice:shiatsu-package-4}.",
+  "faq_a7": "A single treatment costs {price:shiatsu-single}. Prepaid packages pay off for regular treatments – for example 4 treatments for {price:shiatsu-package-4}, which is {sessionPrice:shiatsu-package-4} per treatment, all year round.",
   "faq_q8": "How do I book a Shiatsu treatment?",
   "faq_a8": "You can book by phone at +420 775 915 121, by e-mail at shiatsu@napismi.cz, via the form on the Contact page, or any other way we agree on.",
   "faq_cta": "Book a treatment",
@@ -156,5 +156,6 @@
   "sale_last_day": "Last day!",
   "sale_days_left_2_4": "{days} days left",
   "sale_days_left_5": "{days} days left",
+  "sale_price_inline": "<strong>{current}</strong> instead of <del>{regular}</del> (sale price until {until})",
   "home_eyebrow": "Traditional Japanese massage in Brno"
 }
