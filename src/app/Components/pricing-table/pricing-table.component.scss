@@ -4,17 +4,18 @@
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
-  scroll-margin-top: 150px;
+  scroll-margin-top: 100px; // clears the floating header
 
   h2 {
-    margin-bottom: 1rem;
-    color: styles.$text-on-text_background;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
   }
 
   .lead {
     margin: 0 auto 1.5rem;
     max-width: 680px;
     font-weight: 400;
+    color: styles.$ink-soft;
   }
 }
 
@@ -22,7 +23,7 @@
   max-width: 100%;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(185, 92, 27, 0.14);
+  border-top: 1px solid styles.$line;
 }
 
 .pricing-section__projected-content {

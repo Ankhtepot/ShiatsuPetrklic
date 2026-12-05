@@ -1,0 +1,53 @@
+# Publishes the visual-improvements branch as a preview at https://www.shiatsupetrklic.com/preview/
+# next to the live site. Only the preview/ folder of the gh-pages branch is replaced; the live site is untouched.
+# Note: a live deploy with `npm run deploy` replaces the whole gh-pages branch and removes the preview;
+# re-run this workflow (Actions tab -> Preview -> Run workflow) to bring it back.
+name: Preview
+
+on:
+  push:
+    branches: [visual-improvements, claude/project-thread-0sln56]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        run: |
+          npm install --no-audit --no-fund
+          npx ng build --configuration production --base-href=/
+          npx tsx postbuild.ts
+
+      - name: Adapt build for the /preview/ subfolder
+        run: |
+          mkdir -p "$RUNNER_TEMP/preview"
+          cp -r dist/shiatsu-brno/browser/. "$RUNNER_TEMP/preview/"
+          bash .github/preview/rebase-for-subfolder.sh "$RUNNER_TEMP/preview" preview
+
+      - name: Replace preview/ on gh-pages
+        run: |
+          git fetch origin gh-pages --depth=1
+          git worktree add "$RUNNER_TEMP/gh-pages" FETCH_HEAD
+          cd "$RUNNER_TEMP/gh-pages"
+          git checkout -B gh-pages
+          rm -rf preview
+          cp -r "$RUNNER_TEMP/preview" preview
+          git add -A preview
+          if git diff --cached --quiet; then echo "Preview unchanged"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898099+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Preview of ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}"
+          git push origin gh-pages

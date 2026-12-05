@@ -48,8 +48,8 @@ import {PopInDirective} from '../../shared/directives/pop-in.directive';
 })
 export class ServicesComponent implements OnInit, AfterViewInit {
   protected readonly T = T;
-  private readonly floatingNavigationGapDesktop = -30;
-  private readonly floatingNavigationGapMobile = -30;
+  private readonly floatingNavigationGapDesktop = 10;
+  private readonly floatingNavigationGapMobile = 8;
   private readonly sectionScrollSpacing = 24;
 
   @ViewChild('servicesPage') private servicesPage?: ElementRef<HTMLElement>;

@@ -4,7 +4,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection
 } from '@angular/core';
-import {provideRouter, withRouterConfig} from '@angular/router';
+import {provideRouter, withRouterConfig, withViewTransitions} from '@angular/router';
 
 import {routerOptions, routes} from './app.routes';
 import {ScreenService} from './services/screen.service';
@@ -24,7 +24,8 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes, withRouterConfig(routerOptions)),
+    // View transitions: pages cross-fade instead of swapping abruptly (no-op in browsers without support)
+    provideRouter(routes, withRouterConfig(routerOptions), withViewTransitions({skipInitialTransition: true})),
     provideMarkdown(),
     ScreenService,
     {

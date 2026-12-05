@@ -49,6 +49,17 @@ This replaces the whole `gh-pages` branch, so it also removes `/preview/`. After
 - `sitemap-lastmod.json` – content hashes and last-modified dates of the sitemap pages
 - `public/images/og/events/*.jpg` – newly generated event share images
 
+### Preview for review (`/preview/`)
+
+Work in progress can be shown to others without touching the live site at **https://www.shiatsupetrklic.com/preview/**.
+
+- **How it works:** the GitHub Action `.github/workflows/preview.yml` builds the branch the same way as `npm run deploy` (build + postbuild), adapts it for the `/preview/` subfolder (`.github/preview/rebase-for-subfolder.sh`) and replaces only the `preview/` folder on the `gh-pages` branch. Live files are not touched. Preview pages are `noindex`, and canonical URLs still point to the live site.
+- **Updating:** every push to `visual-improvements` updates the preview automatically within a couple of minutes (progress in the repo's Actions tab).
+- **Manual run:** Actions → **Preview** → **Run workflow**, then pick the branch to publish.
+- **Preview a different branch:** run it manually on that branch (it must contain the workflow file), or add the branch to `on.push.branches` in `preview.yml`.
+- **Caution:** `npm run deploy` replaces the whole `gh-pages` branch, so a live deploy **removes the preview**. Re-run the workflow afterwards to bring it back.
+- **Limits:** hidden client-rendered pages (e.g. pricing) and unknown URLs under `/preview/` fall back to the live site's 404 page, because GitHub Pages only has one `404.html`.
+
 ## Prerendering (SSG + hydration)
 
 `ng build` renders every public page into static HTML at build time, so search engines and AI crawlers get the full content without running JavaScript. In the browser, Angular hydrates that HTML (`provideClientHydration` in `app.config.ts`) instead of rendering the page again.

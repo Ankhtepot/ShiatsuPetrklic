@@ -2,9 +2,11 @@
   <h1 class="visually-hidden">{{ T.events_page_heading | text }}</h1>
   <div class="event-grid">
     <div class="event-column center">
-      <h3>{{ T.events_upcoming | text }}</h3>
+      <h2>{{ T.events_upcoming | text }}</h2>
       @for (event of upcomingEvents; let i = $index; track event) {
         <app-event-card
+          popIn
+          [popInDelay]="(i % 4) * 60"
           [event]="event"
         />
       }
@@ -15,9 +17,11 @@
     </div>
 
     <div class="event-column center">
-      <h3 class="past-events-header">{{ T.events_past | text }}</h3>
+      <h2 class="past-events-header">{{ T.events_past | text }}</h2>
       @for (event of pastEvents; let i = $index; track event) {
         <app-event-card
+          popIn
+          [popInDelay]="(i % 4) * 60"
           [event]="event"
         />
       }

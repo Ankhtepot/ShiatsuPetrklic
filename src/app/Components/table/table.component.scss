@@ -1,70 +1,102 @@
-@use '../../../../src/styles/colors' as *;
+@use '../../../styles/index' as *;
 
 .soft-table-wrapper {
-  padding: 1rem;
-  border-radius: 1rem;
-  background-color: RGBA(255, 255, 255, 0.6);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+  border: 1px solid $line;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: $shadow-soft;
+  overflow: hidden;
 }
 
-.soft-table {
-  border-collapse: separate;
-  border-spacing: 0;
+// Plain rows separated by hairlines; overrides Bootstrap's .table / .table-bordered
+.soft-table.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #{$ink};
+  margin: 0;
+  border-collapse: collapse;
 
-  th, td {
-    background-color: $tab-bg;
-    border: 1px solid $orange-gradient-start;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    font-size: 1rem;
+  > :not(caption) > * > * {
+    padding: 1.05rem 1.4rem;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: $ink;
+  }
+
+  > thead > tr > th {
+    padding-block: 1rem 0.75rem;
+    color: $ink-soft;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  > tbody > tr > td {
+    border-top: 1px solid $line;
     font-weight: 500;
-    color: $tab-text;
+    transition: background-color 0.25s ease;
   }
 
-  // Remove styling for <th>
-  thead th {
-    background-color: transparent;
-    border: none;
-    padding-bottom: 0.75rem;
+  > tbody > tr:hover > td {
+    background: rgba($accent-soft, 0.45);
   }
 
-  tr:not(:last-child) td {
-    border-bottom: none;
+  > :not(caption) > * > :first-child {
+    text-align: left;
   }
 
-  td:not(:last-child) {
-    border-right: none;
+  > :not(caption) > * > :last-child {
+    text-align: right;
+  }
+
+  > tbody > tr > td:last-child {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .soft-table.table {
+    > :not(caption) > * > * {
+      padding: 0.85rem 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    > tbody > tr > td:last-child {
+      white-space: normal;
+    }
   }
 }
 
 // Discounted price (see PriceService.cell)
-.soft-table td.price-cell--sale {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba($orange-soft, 0.95));
+.soft-table.table > tbody > tr > td.price-cell--sale {
+  background: linear-gradient(90deg, transparent, rgba($accent-soft, 0.9));
 }
 
 .price-cell {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 0.25rem 0.6rem;
 }
 
 .price-cell__regular {
-  color: rgba($text-on-orange, 0.55);
+  color: rgba($ink, 0.45);
   text-decoration-color: rgba($text-on-text_background, 0.8);
   text-decoration-thickness: 2px;
 }
 
 .price-cell__current {
   font-size: 1.15em;
-  color: $text-on-text_background;
+  color: $accent-deep;
 }
 
 .price-cell__badge {
   padding: 0.15em 0.6em;
-  border-radius: 999px;
-  background: linear-gradient(135deg, $orange-gradient-start, #d4407a);
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, $accent-light, #c8577a);
   box-shadow: 0 4px 12px rgba(212, 64, 122, 0.3);
   color: white;
   font-size: 0.8em;

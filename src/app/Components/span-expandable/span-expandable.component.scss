@@ -135,3 +135,11 @@
     max-inline-size: min(22rem, 85vw);
   }
 }
+
+// Touch screens: no hover, tapping expands the text instead – and the hidden tooltip
+// must not widen the page sideways
+@media (hover: none) {
+  .span-expandable__tooltip {
+    display: none;
+  }
+}

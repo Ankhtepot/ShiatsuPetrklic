@@ -1,6 +1,5 @@
 import {Component, Input, computed, input} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {AppColors} from '../../../styles/colors.gen';
 
 @Component({
   selector: 'app-generic-button',
@@ -22,9 +21,10 @@ export class GenericButtonComponent {
   disabled = input(false);
 
   public styles = computed(() => ({
-    color: this.textColor ?? AppColors.textOnOrange,
-    backgroundColor: this.backgroundColor ?? AppColors.orangeGradientStart,
-    border: this.border ?? 'none',
+    // Unset = the shared .custom-button look (styles/_buttons.scss)
+    color: this.textColor,
+    background: this.backgroundColor,
+    border: this.border,
     width: this.width ?? '80%',
     height: this.height ?? 'auto',
     fontSize: this.fontSize ?? '1em',

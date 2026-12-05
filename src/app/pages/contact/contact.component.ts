@@ -17,7 +17,7 @@ import {EPages} from '../../services/navigation-link.service';
 })
 export class ContactComponent implements OnInit{
   protected readonly T = T;
-  labelWidth: string = '100px'; // Default width
+  labelWidth: string = '150px'; // icon + label
 
   constructor(private textService: TextService, private seo: SeoService) { }
 

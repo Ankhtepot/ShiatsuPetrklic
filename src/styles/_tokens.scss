@@ -1,0 +1,21 @@
+@use 'colors' as *;
+
+// Typography, radii and shadows shared across the site
+$font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-serif: 'Lora', Georgia, serif;
+
+// Kept small on purpose – crisp, grounded shapes rather than soft bubbles
+$radius-lg: 10px;
+$radius-md: 6px;
+$radius-sm: 4px;
+
+$shadow-soft: 0 1px 2px rgba(43, 31, 48, 0.1), 0 8px 22px -12px rgba(43, 31, 48, 0.28);
+$shadow-lift: 0 2px 4px rgba(43, 31, 48, 0.12), 0 14px 30px -14px rgba(43, 31, 48, 0.36);
+
+// Fixed header (floating pill) – content below must clear it
+$header-offset: 12px;
+$header-height: 64px;
+$header-offset-mobile: 8px;
+$header-height-mobile: 58px;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);

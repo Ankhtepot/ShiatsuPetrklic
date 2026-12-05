@@ -1,49 +1,47 @@
-<app-content-card [backgroundOpacity]="0.9">
-  <div class="text-section" style="text-align: center">
-    <h1 class="fw-bold">{{ T.home_title | text }}</h1>
+<app-content-card [backgroundOpacity]="0.9" width="900px">
+  <div class="text-section">
+    <header class="hero">
+      <p class="hero__eyebrow">{{ T.home_eyebrow | text }}</p>
+      <h1 class="hero__title">{{ T.home_title | text }}</h1>
+      <p class="lead">{{ T.about_me_part2_1 | text }}</p>
+    </header>
 
-    <p class="lead">
-      {{ T.about_me_part2_1 | text }}
-    </p>
-    <br>
     <app-quote-strip popIn [quotes]="randomizedTestimonials" />
-    <br><br>
-    <p class="lead">
-      {{ T.home_intro | text }}
-    </p>
-    <br>
+
+    <p class="lead">{{ T.home_intro | text }}</p>
+
     <app-quote-strip-simple
+      popIn
       [quote]="{
-      csText: T.home_quote_text | text,
-      enText: T.home_quote_text | text,
-      author: T.home_quote_source | text
-    }"
-      [colorConfiguration]="quoteColorConfiguration"
+        csText: T.home_quote_text | text,
+        enText: T.home_quote_text | text,
+        author: T.home_quote_source | text
+      }"
     />
-    <br>
+
     <p class="lead">{{ T.about_me_part2_2 | text }}</p>
-    <br>
+
     <app-quote-strip popIn [quotes]="randomizedTestimonials" />
-    <br>
-    <h2 class="h3 mt-4">{{ T.home_benefits_title | text }}</h2>
-    <div class="list-wrapper" popIn>
+
+    <section class="benefits" popIn>
+      <h2 class="section-title">{{ T.home_benefits_title | text }}</h2>
       <ul class="benefits-list">
-        <li> {{ T.home_benefits_1 | text }}</li>
-        <li> {{ T.home_benefits_2 | text }}</li>
-        <li> {{ T.home_benefits_3 | text }}</li>
-        <li> {{ T.home_benefits_4 | text }}</li>
-        <li> {{ T.home_benefits_5 | text }}</li>
-        <li> {{ T.home_benefits_6 | text }}</li>
-        <li> {{ T.home_benefits_7 | text }}</li>
-        <li> {{ T.home_benefits_8 | text }}</li>
-        <li> {{ T.home_benefits_9 | text }}</li>
-        <li> {{ T.home_benefits_10 | text }}</li>
-        <li> {{ T.home_benefits_11 | text }}</li>
+        <li>{{ T.home_benefits_1 | text }}</li>
+        <li>{{ T.home_benefits_2 | text }}</li>
+        <li>{{ T.home_benefits_3 | text }}</li>
+        <li>{{ T.home_benefits_4 | text }}</li>
+        <li>{{ T.home_benefits_5 | text }}</li>
+        <li>{{ T.home_benefits_6 | text }}</li>
+        <li>{{ T.home_benefits_7 | text }}</li>
+        <li>{{ T.home_benefits_8 | text }}</li>
+        <li>{{ T.home_benefits_9 | text }}</li>
+        <li>{{ T.home_benefits_10 | text }}</li>
+        <li>{{ T.home_benefits_11 | text }}</li>
       </ul>
       <p class="medical-note">{{ T.home_medical_note | text }}</p>
-    </div>
+    </section>
 
-    <p class="lead training">
+    <p class="lead training" popIn>
       {{ trainingText() }}
       <a [routerLink]="aboutMeLink">{{ T.home_training_link | text }}</a>
     </p>
@@ -56,9 +54,9 @@
     />
 
     <section class="faq-section" id="faq">
-      <h2 class="h3 mt-5">{{ T.faq_title | text }}</h2>
-      @for (item of faqItems; track item.question) {
-        <app-button-faq popIn [question]="item.question | text" [answer]="item.answer | text" />
+      <h2 class="section-title">{{ T.faq_title | text }}</h2>
+      @for (item of faqItems; track item.question; let i = $index) {
+        <app-button-faq popIn [popInDelay]="i * 40" [question]="item.question | text" [answer]="item.answer | text" />
       }
       <a popIn class="custom-button faq-cta" [routerLink]="contactLink">{{ T.faq_cta | text }}</a>
     </section>

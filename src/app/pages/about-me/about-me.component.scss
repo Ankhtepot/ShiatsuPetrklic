@@ -1,53 +1,50 @@
 @use "../../../styles/index" as styles;
 
-.content {
-  @include styles.frosted-glass(); // sets background, blur, radius, shadow
-  position: relative;
-  max-width: 800px;
-  width: 100%;
-  padding: 20px;
-  margin: 150px auto;
-  z-index: 20;
-  color: styles.$text-on-orange;
-}
-
-@media (max-width: 500px) {
-  .content {
-    margin-top: 120px // Smaller shift on mobile to keep more space at the bottom
-  }
-}
-
 .profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  max-width: 820px;
+  margin: 0 auto;
 
-  img {
-    max-width: 300px;
-    max-height: 500px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    float: left; // Make the image float left
-    margin-right: 20px; // Space between the image and the text
-    margin-bottom: 10px; // Space below the image
-  }
+  p {
+    margin: 0 0 1rem;
+    line-height: 1.8;
 
-  .text-header {
-    font-size: 1.5em;
-    font-weight: 500;
-    margin-bottom: 10px;
-    font-family: "Pacifico", cursive;
-    color: styles.$text-on-text_background;
-  }
-  //image centers on media width max 600px
-  @media (max-width: 600px) {
-    img {
-      width: 100%;
-      height: auto;
-      float: none; // Remove float to center the image
-      margin-right: 0; // Remove margin to center the image
+    &:last-child {
+      margin-bottom: 0;
     }
   }
+}
 
-  .profile-text {
-    clear: both; // Clear the float to allow text to wrap properly
+.profile-intro {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: 2.25rem;
+}
+
+.profile-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: styles.$radius-lg;
+  box-shadow: styles.$shadow-lift;
+}
+
+.text-header {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+@media (max-width: 700px) {
+  .profile-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .profile-photo {
+    max-width: 320px;
+    margin: 0 auto;
   }
 }

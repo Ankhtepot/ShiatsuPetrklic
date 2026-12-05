@@ -89,6 +89,14 @@ export class HeaderProfessionalComponent implements OnDestroy {
     this.mediaBreakpoint.set(this.screenService.mediaBreakpoint());
   });
 
+  /** Page scrolled away from the top – the header gets a touch more opaque */
+  readonly scrolled = signal(false);
+
+  @HostListener('window:scroll')
+  onWindowScroll() {
+    this.scrolled.set(window.scrollY > 8);
+  }
+
   @HostListener('window:wheel', ['$event'])
   onWindowWheel(event: WheelEvent) {
     if (window.scrollY === 0 && event.deltaY < 0) {
@@ -120,20 +128,6 @@ export class HeaderProfessionalComponent implements OnDestroy {
 
   get isDynamicShow(): boolean {
     return this.configuration.dynamicShow ?? true;
-  }
-
-  backgroundStyle() {
-    const gradient = this.configuration.backgroundGradientStart && this.configuration.backgroundGradientEnd
-      ? `linear-gradient(to bottom, ${this.configuration.backgroundGradientStart}, ${this.configuration.backgroundGradientEnd})`
-      : 'linear-gradient(rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.50))'; // Default gradient if not provided
-
-    return {
-      'background-image': gradient
-    };
-  }
-
-  textColor() {
-    return {'color': (this.configuration.textColor || '#000')}; // Default text color if not provided
   }
 
   toggleMobileMenu = () => this.isMenuOpen.update(v => !v);

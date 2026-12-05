@@ -1,9 +1,11 @@
-@use "../styles/colors" as *;
+@use "colors" as *;
+@use "tokens" as *;
+
+// Classes used inside markdown content (public/markdown)
 
 .md-container {
   display: flex;
   flex-direction: column;
-  //align-items: center;
   justify-content: center;
   width: 100%;
   padding: 2em;
@@ -11,22 +13,22 @@
 }
 
 .md-title {
-  font-family: "Ubuntu Mono", sans-serif;
-  color: $text-on-text_background;
+  font-family: $font-serif;
+  color: $accent-deep;
   font-size: 2rem;
-  font-weight: bolder;
+  font-weight: 600;
   margin-bottom: 0.5em;
   text-align: center;
 }
 
 .md-alert {
-  font-family: "Roboto", sans-serif;
-  color: $text-on-text_background;
-  font-size: 1.2rem;
-  line-height: 1.5;
-  background-color: rgba(255, 216, 176, 0.95);
-  border-radius: 1rem;
-  padding: 1em;
+  color: $accent-deep;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  background-color: $accent-soft;
+  border: 1px solid rgba($accent, 0.18);
+  border-radius: $radius-md;
+  padding: 1em 1.2em;
   margin-bottom: 1em;
 }
 
@@ -37,25 +39,28 @@
   text-align: center;
 
   img {
-    border-radius: 1em;
+    border-radius: $radius-md;
   }
 }
 
 .md-link {
-  color: $primary;
-  text-decoration: none;
-  font-weight: bold;
+  color: $accent-deep;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba($accent, 0.35);
+  text-underline-offset: 0.2em;
 
   &:hover {
-    text-decoration: underline;
+    color: $accent;
+    text-decoration-color: currentColor;
   }
 }
 
 .md-h2-center {
   text-align: center;
-  font-family: "Roboto", sans-serif;
+  font-family: $font-serif;
   font-size: 2em;
-  font-weight: bold;
+  font-weight: 600;
   margin-top: 1em;
 }
 
@@ -66,11 +71,11 @@
 }
 
 .md-post-event-text {
-  font-family: "Roboto", sans-serif;
-  color: black;
-  font-size: 1.2rem;
-  line-height: 1.5;
-  background-color: greenyellow;
-  border-radius: 1rem;
-  padding: 1em;
+  color: $ink;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  background-color: $sage-soft;
+  border: 1px solid rgba($sage, 0.3);
+  border-radius: $radius-md;
+  padding: 1em 1.2em;
 }

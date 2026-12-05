@@ -10,7 +10,7 @@ import {CommonModule} from '@angular/common';
 import {DEFAULT_EVENT_DATA, EventData} from '../../shared/models/event-data';
 import {ELanguage, LanguageService} from '../../services/language.service';
 import {cutAtLastWholeWord} from '../../shared/utilities/string-extensions';
-import {ButtonReadMoreComponent} from '../button-read-more/button-read-more.component';
+import {RouterLink} from '@angular/router';
 import {T} from '../../shared/constants/text.tokens';
 import {TextPipe} from '../../pipes/text.pipe';
 import {ContentItem, ContentItemHyperlink, ContentItemText, EContentItem} from '../../shared/models/content-item';
@@ -20,7 +20,7 @@ import {EPages, NavigationLinkService} from '../../services/navigation-link.serv
 @Component({
   selector: 'app-event-card',
   standalone: true,
-  imports: [CommonModule, ButtonReadMoreComponent, TextPipe, MarkdownComponent],
+  imports: [CommonModule, RouterLink, TextPipe, MarkdownComponent],
   templateUrl: './event-card.component.html',
   styleUrls: ['./event-card.component.scss']
 })
@@ -41,7 +41,7 @@ export class EventCardComponent implements OnInit {
     this.resolveText(
       this.event().titleCs,
       this.event().titleEn,
-      25
+      48 // the title has its own line now
     )
   );
 

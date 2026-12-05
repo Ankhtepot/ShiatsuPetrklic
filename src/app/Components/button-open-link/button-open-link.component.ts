@@ -1,6 +1,5 @@
 import {CommonModule} from '@angular/common';
 import {Component, computed, input} from '@angular/core';
-import {AppColors} from '../../../styles/colors.gen';
 
 @Component({
   selector: 'app-button-open-link',
@@ -17,9 +16,6 @@ export class ButtonOpenLinkComponent {
   width = input('20em');
 
   public styles = computed(() => ({
-    color: AppColors.textOnOrange,
-    backgroundColor: AppColors.lightPurple,
-    border: 'none',
     width: this.width(),
     height: 'auto',
     fontSize: '1em',

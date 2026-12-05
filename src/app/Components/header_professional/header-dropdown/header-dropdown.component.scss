@@ -1,51 +1,78 @@
-@use '../../../../../src/styles/colors' as *;
+@use '../../../../styles/index' as styles;
 
 .dropdown {
   position: relative;
 
   .btn.dropdown-toggle {
-    padding: 0.25rem 0.5rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.35rem;
     min-width: auto;
+    height: 40px;
+    padding: 0 0.7rem;
+    border: 0;
+    border-radius: styles.$radius-md;
+    background: transparent;
+    color: styles.$ink-soft;
+    transition: background-color 0.25s ease;
 
     .dropdown-image {
-      height: 1.5rem;
-      width: auto;
-      object-fit: contain;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(43, 31, 48, 0.2);
     }
 
     .dropdown-text {
       white-space: nowrap;
-      margin-left: 0.25rem;
-      color: $text-on-orange;
+      color: styles.$ink;
     }
-    &:hover {
-      background-color: $orange-soft;
-      color: $text-on-orange;
+
+    &::after {
+      opacity: 0.55;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(255, 255, 255, 0.8);
+      color: styles.$ink;
     }
   }
 
   .dropdown-menu {
-    min-width: auto;
-    width: auto;
-    left: 0 !important;         // Force left alignment
-    right: auto !important;
-    padding: 0.25rem 0;
-    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.15);
-    background-color: $orange-soft;
+    top: calc(100% + 8px);
+    left: auto !important;
+    right: 0 !important;
+    min-width: 160px;
+    padding: 0.4rem;
+    border: 1px solid styles.$line;
+    border-radius: styles.$radius-lg;
+    background: rgba(styles.$sand, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: styles.$shadow-lift;
 
     .dropdown-item {
-      padding: 0.1rem 0.3rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: styles.$radius-md;
+      color: styles.$ink;
+      font-weight: 600;
+
+      &:hover,
+      &:focus {
+        background: styles.$accent-soft;
+        color: styles.$accent-deep;
+      }
 
       img.dropdown-image {
-        height: 1.25rem;
-        width: 1.5rem;
-        object-fit: contain;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        object-fit: cover;
       }
     }
   }
