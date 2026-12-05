@@ -57,7 +57,7 @@ Work in progress can be shown to others without touching the live site at **http
 - **Updating:** every push to `visual-improvements` updates the preview automatically within a couple of minutes (progress in the repo's Actions tab).
 - **Manual run:** Actions → **Preview** → **Run workflow**, then pick the branch to publish.
 - **Preview a different branch:** run it manually on that branch (it must contain the workflow file), or add the branch to `on.push.branches` in `preview.yml`.
-- **Caution:** `npm run deploy` replaces the whole `gh-pages` branch, so a live deploy **removes the preview**. Re-run the workflow afterwards to bring it back.
+- **Caution:** the automatic live deploy (push to `master`) keeps the preview, but a manual `npm run deploy` replaces the whole `gh-pages` branch and **removes the preview**. Re-run the workflow afterwards to bring it back.
 - **Limits:** hidden client-rendered pages (e.g. pricing) and unknown URLs under `/preview/` fall back to the live site's 404 page, because GitHub Pages only has one `404.html`.
 
 ## Prerendering (SSG + hydration)
