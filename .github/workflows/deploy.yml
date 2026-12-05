@@ -1,0 +1,72 @@
+# Deploys the live site https://www.shiatsupetrklic.com on every push to master (or manually from the Actions tab).
+# Does the same as `npm run deploy` (production build + postbuild + publish to the gh-pages branch),
+# but keeps the preview/ folder on gh-pages, so the /preview/ site survives live deploys.
+# Files the postbuild creates or changes (sitemap-lastmod.json, event share images) are committed back to master.
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never cancel a running live deploy; a newer push waits and then deploys the newest code.
+concurrency:
+  group: live-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Same as `npm run deploy`: ng build --configuration production --base-href=/ && npm run postbuild
+      # (package-lock.json is out of sync with package.json, so `npm install` instead of `npm ci`)
+      - name: Build
+        run: |
+          npm install --no-audit --no-fund
+          npx ng build --configuration production --base-href=/
+          npm run postbuild
+
+      - name: Commit postbuild files back to master
+        run: |
+          git add sitemap-lastmod.json public/images/og/events
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898099+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update sitemap dates and share images after deploy [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin master && git push origin HEAD:master && exit 0
+            sleep 5
+          done
+          echo "::warning::Could not push postbuild files to master; commit them manually."
+
+      # Same as angular-cli-ghpages --no-notfound: replace the gh-pages content with the build and add .nojekyll,
+      # except that preview/ (published by the Preview workflow) is kept.
+      # Retries if the Preview workflow pushed to gh-pages at the same moment.
+      - name: Publish to gh-pages (keeping preview/)
+        run: |
+          site="$GITHUB_WORKSPACE/dist/shiatsu-brno/browser"
+          touch "$site/.nojekyll"
+          git worktree add --detach "$RUNNER_TEMP/gh-pages"
+          cd "$RUNNER_TEMP/gh-pages"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin gh-pages --depth=1
+            git checkout -q -B gh-pages FETCH_HEAD
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name preview -exec rm -rf {} +
+            cp -r "$site/." .
+            git add -A
+            if git diff --cached --quiet; then echo "Live site unchanged"; exit 0; fi
+            git -c user.name="github-actions[bot]" -c user.email="41898099+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Deploy ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}"
+            git push origin gh-pages && exit 0
+            echo "Push rejected (gh-pages changed meanwhile), retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1

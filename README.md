@@ -21,17 +21,31 @@ A professional website for Shiatsu massage therapy services in Brno (https://www
 | `npm start` | Development server at `http://localhost:4200/`, reloads on file changes |
 | `npm run build` | Production build incl. prerendering into `dist/shiatsu-brno/browser` |
 | `npm run postbuild` | Adapts the build for GitHub Pages and SEO, see [Postbuild](#postbuild) |
-| `npm run deploy` | Production build + postbuild + publish to GitHub Pages |
+| `npm run deploy` | Manual fallback: production build + postbuild + publish to GitHub Pages (removes `/preview/`) |
 | `npm run watch:colors` | Regenerates `src/styles/colors.gen.ts` from `_colors.scss` on change |
 | `npm test` | Unit tests with Karma |
 
 ## Deployment
 
+**Automatic:** every push to `master` deploys the live site via the GitHub Action `.github/workflows/deploy.yml` (Actions tab → *Deploy*; it can also be started there with *Run workflow*). It does the same as `npm run deploy`:
+
+1. `ng build --configuration production --base-href=/`
+2. `npm run postbuild` (root redirect, extension-less URLs, `404.html`, sitemap, event share images)
+3. publishes `dist/shiatsu-brno/browser` to the `gh-pages` branch (with `.nojekyll`; `CNAME` comes from `public/`)
+
+Differences from `npm run deploy`:
+- the `preview/` folder on `gh-pages` is **kept**, so https://www.shiatsupetrklic.com/preview/ survives live deploys;
+- the files the postbuild created or changed (`sitemap-lastmod.json`, `public/images/og/events/*.jpg`) are **committed back to `master`** by the action, so run `git pull` after a deploy.
+
+A deploy takes a few minutes; GitHub Pages then needs about a minute to publish.
+
+**Manual fallback:**
+
 ```bash
 npm run deploy
 ```
 
-After deploying, **commit the files the postbuild created or changed**:
+This replaces the whole `gh-pages` branch, so it also removes `/preview/`. After deploying manually, **commit the files the postbuild created or changed**:
 - `sitemap-lastmod.json` – content hashes and last-modified dates of the sitemap pages
 - `public/images/og/events/*.jpg` – newly generated event share images
 
@@ -43,7 +57,7 @@ Work in progress can be shown to others without touching the live site at **http
 - **Updating:** every push to `visual-improvements` updates the preview automatically within a couple of minutes (progress in the repo's Actions tab).
 - **Manual run:** Actions → **Preview** → **Run workflow**, then pick the branch to publish.
 - **Preview a different branch:** run it manually on that branch (it must contain the workflow file), or add the branch to `on.push.branches` in `preview.yml`.
-- **Caution:** `npm run deploy` replaces the whole `gh-pages` branch, so a live deploy **removes the preview**. Re-run the workflow afterwards to bring it back.
+- **Caution:** the automatic live deploy (push to `master`) keeps the preview, but a manual `npm run deploy` replaces the whole `gh-pages` branch and **removes the preview**. Re-run the workflow afterwards to bring it back.
 - **Limits:** hidden client-rendered pages (e.g. pricing) and unknown URLs under `/preview/` fall back to the live site's 404 page, because GitHub Pages only has one `404.html`.
 
 ## Prerendering (SSG + hydration)
