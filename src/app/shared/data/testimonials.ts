@@ -148,5 +148,9 @@ export function getTestimonials(): QuoteData[] {
       "Aj keď Tvoje ošetrenie bolo kratšie, vnímam ho veľmi pozitívne. Páči sa mi, že  nevyvijaš takmer žiadny tlak, robíš to v jemnosti, a pritom s veľkým účinkom na telo.💫 Pre mňa je to moc príjemné ošetrenie. Cítim,  že sa mi ramená jemne uvoľnili. Moc ďakujem 🙏🙌",
       "Even though your treatment was shorter, I perceive it very positively. I like that you apply almost no pressure, doing it gently, yet with a great effect on the body.💫 For me, it is a very pleasant treatment. I feel that my shoulders have gently relaxed. Thank you very much 🙏🙌",
       "Iva", 17),
+    createQuoteData(
+      "K Petrovi chodím na shiatsu už 13 let a jeho masáže jsou pro mě nedílnou součástí péče o zdraví. Moc oceňuju, že za ním můžu přijít s čímkoli. Třeba, že mě bolí koleno a potřebuju ho uvolnit, mám v hlavě chaos a nemůžu se uklidnit, nebo se cítím odpojený od světa. Ještě se mi nestalo, že bych odcházel z masáže s pocitem, že to nemělo smysl. Shiatsu samo o sobě je podle mě jedna z nejuniverzálnějších metod péče o fyzické i psychické zdraví. A v kombinaci s Petrovými zkušenostmi, citem a vhledy, které mi po masáži často dá, je to pro mě velká opora na mé cestě životem. Díky :-)",
+      "I have been going to Petr for shiatsu for 13 years, and his massages are an integral part of my health care. I really appreciate that I can come to him with anything. For example, if my knee hurts and I need it relaxed, if I have chaos in my head and can't calm down, or if I feel disconnected from the world. It has never happened that I left a massage feeling that it was pointless. Shiatsu itself is, in my opinion, one of the most universal methods of caring for physical and mental health. And in combination with Petr's experience, sensitivity, and insights, which he often shares with me after the massage, it is a great support for me on my journey through life. Thanks :-)",
+      "Michal", 18),
   ]
 }
