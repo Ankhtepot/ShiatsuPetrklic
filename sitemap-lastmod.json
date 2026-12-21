@@ -1,106 +1,98 @@
 {
   "/cs/about-me": {
-    "hash": "c020d7115c2a9410",
-    "lastmod": "2026-12-05"
+    "hash": "14dc75618687d870",
+    "lastmod": "2026-12-21"
   },
   "/cs/contact": {
-    "hash": "a310e3624dc7244b",
-    "lastmod": "2026-12-05"
+    "hash": "b9b82c2944f3c824",
+    "lastmod": "2026-12-21"
   },
   "/cs/dance-tantra": {
-    "hash": "f384deccfd62fa87",
-    "lastmod": "2026-12-05"
+    "hash": "1f39cd0929bfe275",
+    "lastmod": "2026-12-21"
   },
   "/cs/events": {
-    "hash": "15dae88246c66442",
-    "lastmod": "2026-12-05"
+    "hash": "07dc359113bbf230",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/Pezinok-1": {
-    "hash": "6586cf15165719aa",
-    "lastmod": "2026-12-05"
+    "hash": "8803790b8663d299",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/ST-1": {
-    "hash": "a70dfd0371d919ff",
-    "lastmod": "2026-12-05"
+    "hash": "7484f7ac2664652c",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/TV-1": {
-    "hash": "8d5320412befb6f8",
-    "lastmod": "2026-12-05"
+    "hash": "28816c6ad84619ea",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/TV-2": {
-    "hash": "6b28232fea832b63",
-    "lastmod": "2026-12-05"
+    "hash": "b9362d46f86d85cb",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/TV-3": {
-    "hash": "a604069059cd437e",
-    "lastmod": "2026-12-05"
+    "hash": "e15f9e158cc5dc60",
+    "lastmod": "2026-12-21"
   },
   "/cs/events/details/TV-5": {
-    "hash": "6aa6ef02beb3d9b8",
-    "lastmod": "2026-12-05"
-  },
-  "/cs/events/details/TV-6": {
-    "hash": "870909756fbe2939",
-    "lastmod": "2026-12-05"
+    "hash": "70b3d52c065978f5",
+    "lastmod": "2026-12-21"
   },
   "/cs/home": {
-    "hash": "84936263e0dbaf53",
-    "lastmod": "2026-12-05"
+    "hash": "8d13afe77b1db500",
+    "lastmod": "2026-12-21"
   },
   "/cs/testimonials": {
-    "hash": "4273618b60b72742",
-    "lastmod": "2026-12-05"
+    "hash": "d750edc4e7227f75",
+    "lastmod": "2026-12-21"
   },
   "/en/about-me": {
-    "hash": "4d793ec3de754447",
-    "lastmod": "2026-12-05"
+    "hash": "0d8424d01e84dd96",
+    "lastmod": "2026-12-21"
   },
   "/en/contact": {
-    "hash": "8aba1c429924af38",
-    "lastmod": "2026-12-05"
+    "hash": "8b2fd32fa9dbd7bb",
+    "lastmod": "2026-12-21"
   },
   "/en/dance-tantra": {
-    "hash": "c261dce60ec358a8",
-    "lastmod": "2026-12-05"
+    "hash": "3b0eceee895034ba",
+    "lastmod": "2026-12-21"
   },
   "/en/events": {
-    "hash": "a910b1d581270b68",
-    "lastmod": "2026-12-05"
+    "hash": "37329ef4b7b74bd5",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/Pezinok-1": {
-    "hash": "7da692ce46de3c7c",
-    "lastmod": "2026-12-05"
+    "hash": "4dcf72692999ef73",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/ST-1": {
-    "hash": "75240abfd891e4b0",
-    "lastmod": "2026-12-05"
+    "hash": "7051502d02fab80b",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/TV-1": {
-    "hash": "742a405b299b3086",
-    "lastmod": "2026-12-05"
+    "hash": "1a790099d6445700",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/TV-2": {
-    "hash": "7b00ff15ced28532",
-    "lastmod": "2026-12-05"
+    "hash": "93b7f9bc8fbc03f1",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/TV-3": {
-    "hash": "d51f56fc0940f71d",
-    "lastmod": "2026-12-05"
+    "hash": "96806e90284126ab",
+    "lastmod": "2026-12-21"
   },
   "/en/events/details/TV-5": {
-    "hash": "0508466569de9095",
-    "lastmod": "2026-12-05"
-  },
-  "/en/events/details/TV-6": {
-    "hash": "3b7c32bda2687a7e",
-    "lastmod": "2026-12-05"
+    "hash": "0706b1367ee45e88",
+    "lastmod": "2026-12-21"
   },
   "/en/home": {
-    "hash": "c75b7ca319af1cfb",
-    "lastmod": "2026-12-05"
+    "hash": "21a133097e0576a9",
+    "lastmod": "2026-12-21"
   },
   "/en/testimonials": {
-    "hash": "4eeeeedf977aeaa1",
-    "lastmod": "2026-12-05"
+    "hash": "4f05d538d3b57bb1",
+    "lastmod": "2026-12-21"
   }
 }
