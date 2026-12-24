@@ -6,7 +6,6 @@ import {ContactComponent} from './pages/contact/contact.component';
 import {HomeComponent} from './pages/home/home.component';
 import {ServicesComponent} from './pages/services/services.component';
 import {TestimonialsComponent} from './pages/testimonials/testimonials.component';
-import {PricingComponent} from './pages/pricing/pricing.component';
 import {LanguageService} from './services/language.service';
 import {EventsComponent} from './pages/events/events.component';
 import {DetailComponent} from './pages/events/detail/detail.component';
@@ -29,7 +28,7 @@ const localizedRoutes: Routes = [
   {path: 'services', redirectTo: 'dance-tantra', pathMatch: 'full'},
   {path: 'events', component: EventsComponent},
   {path: 'events/details/:id', component: DetailComponent},
-  {path: 'pricing', component: PricingComponent},
+  {path: 'pricing', redirectTo: 'home#pricing', pathMatch: 'full'},
   {path: 'testimonials', component: TestimonialsComponent},
   // ******* Special Temp Paths (hidden, only direct link to them) ******
   {path: 'dolinka-tribe', component: DolinkaTribeComponent},
