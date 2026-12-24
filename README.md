@@ -58,13 +58,13 @@ Work in progress can be shown to others without touching the live site at **http
 - **Manual run:** Actions → **Preview** → **Run workflow**, then pick the branch to publish.
 - **Preview a different branch:** run it manually on that branch (it must contain the workflow file), or add the branch to `on.push.branches` in `preview.yml`.
 - **Caution:** the automatic live deploy (push to `master`) keeps the preview, but a manual `npm run deploy` replaces the whole `gh-pages` branch and **removes the preview**. Re-run the workflow afterwards to bring it back.
-- **Limits:** hidden client-rendered pages (e.g. pricing) and unknown URLs under `/preview/` fall back to the live site's 404 page, because GitHub Pages only has one `404.html`.
+- **Limits:** hidden client-rendered pages (e.g. dolinka-tribe) and unknown URLs under `/preview/` fall back to the live site's 404 page, because GitHub Pages only has one `404.html`.
 
 ## Prerendering (SSG + hydration)
 
 `ng build` renders every public page into static HTML at build time, so search engines and AI crawlers get the full content without running JavaScript. In the browser, Angular hydrates that HTML (`provideClientHydration` in `app.config.ts`) instead of rendering the page again.
 
-- Prerendered routes are listed in `src/app/app.routes.server.ts`. Hidden pages (pricing, dolinka-tribe) and unknown URLs are client-rendered via `404.html`.
+- Prerendered routes are listed in `src/app/app.routes.server.ts`. Old URLs (tanec-tantra, services, pricing) are prerendered as redirect pages. Hidden pages (dolinka-tribe) and unknown URLs are client-rendered via `404.html`.
 - Server-side entry: `src/main.server.ts`, `src/app/app.config.server.ts`.
 - **Browser-only APIs** (`window`, `localStorage`, timers, scroll/resize listeners) must be guarded with `isPlatformBrowser(inject(PLATFORM_ID))` or run in `afterNextRender`; otherwise the build fails while prerendering.
 - Components whose content depends on the visit date or randomness skip hydration (`host: {ngSkipHydration: 'true'}`), e.g. the events list and the quote strip.

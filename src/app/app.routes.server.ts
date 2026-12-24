@@ -18,6 +18,7 @@ const prerenderedPages = [
   // old URLs, prerendered as redirect pages
   'tanec-tantra',
   'services',
+  'pricing',
 ];
 
 export const serverRoutes: ServerRoute[] = [
@@ -34,6 +35,6 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () =>
       Object.values(ELanguage).flatMap(lang => getEvents().map(event => ({ lang, id: event.id }))),
   },
-  // Hidden pages (pricing, dolinka-tribe) and unknown URLs stay client-rendered, as before.
+  // Hidden pages (dolinka-tribe) and unknown URLs stay client-rendered, as before.
   { path: '**', renderMode: RenderMode.Client },
 ];
